@@ -17,25 +17,37 @@ def registrieren(spieler):
     print("=" * 40)
 
     # Benutzername eingeben
+    print("Zum abbrechen 1 eingeben")
     print("Benutzername muss mindestens zwei Zeichen lang sein.")
     benutzername = input("Gib deinen neuen Benutzernamen ein: ")
 
-    while len(benutzername) <= 2:  # Schleife, damit der Benutzername mindestens zwei Zeichen lang ist
-        print("Benutzername zu kurz.")
+    while True:
+        if benutzername == "1":
+            print("Registrierung abgebrochen")
+            return
+        elif len(benutzername) < 2:
+            print("Benutzername zu kurz")
+        elif benutzername.lower() in spieler:
+            print("Benutzername bereits vorhanden")
+        else:
+            break
         benutzername = input("Gib deinen neuen Benutzernamen ein: ")
-
-    while benutzername.lower() in spieler:  # Schleife, damit der Benutzername noch nicht vergeben ist
-        print("Benutzername bereits vorhanden.")
-        benutzername = input("Gib deinen neuen Benutzernamen ein: ")
-
+        
     print("-" * 40)
 
     # Passwort eingeben
+    print("Zum abbrechen 1 eingeben")
     print("Passwort muss mindestens 6 Zeichen lang sein.")
     passwort = input("Gib dein neues Passwort ein: ")
 
-    while len(passwort) < 6:  # Schleife, damit das Passwort mindestens sechs Zeichen lang ist
-        print("Passwort zu kurz.")
+    while True:
+        if passwort == "1":
+            print("Registrierung abgebrochen")
+            return
+        elif len(passwort) < 6:
+            print("Passwort zu kurz")
+        else:
+            break
         passwort = input("Gib dein neues Passwort ein: ")
 
     # neuen Spieler ins Dictionary eintragen
@@ -67,19 +79,32 @@ def login(spieler):
     print("=" * 40)
 
     # Benutzername prüfen
+    print("Zum abbrechen 1 eingeben")
     benutzer_eingabe = input("Gib deinen Benutzernamen ein: ")
 
-    while benutzer_eingabe.lower() not in spieler:
-        print("Login fehlgeschlagen, Benutzer nicht vorhanden.")
+    while True:
+        if benutzer_eingabe == "1":
+            print("Login abgebrochen")
+            return
+        elif benutzer_eingabe.lower() not in spieler:
+            print("Login fehlgeschlagen, Benutzer nicht vorhanden.")
+        else:
+            break
         benutzer_eingabe = input("Gib deinen Benutzernamen ein: ")
 
-    name = benutzer_eingabe.lower()  # im Dictionary sind die Namen klein geschrieben
-
+    name = benutzer_eingabe.lower()        
     # Passwort prüfen
+    print("Zum abbrechen 1 eingeben")
     passwort_eingabe = input("Gib dein Passwort ein: ")
 
-    while passwort_eingabe != spieler[name]["passwort"]:
-        print("Passwort falsch.")
+    while True:
+        if passwort_eingabe == "1":
+            print("Login abgebrochen")
+            return
+        elif passwort_eingabe != spieler[name]["passwort"]:
+            print("Passwort falsch.")
+        else:
+            break
         passwort_eingabe = input("Gib dein Passwort ein: ")
 
     print("-" * 40)

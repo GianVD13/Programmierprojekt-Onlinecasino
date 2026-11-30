@@ -124,15 +124,15 @@ def runde(spieler, name):
             wetten_anzeigen(wetten, restguthaben)
             neue_wette = False
 
-        wahl = input("mehr einsetzen / drehen / abbrechen? ")
+        wahl = input("mehr einsetzen (1) / drehen (2) / abbrechen? (3) ")
 
-        if wahl == "mehr einsetzen ":
+        if wahl == "1":
             if restguthaben < MINDESTEINSATZ:
                 print("Dein Guthaben reicht für keine weitere Wette.")
             else:
                 neue_wette = True
 
-        elif wahl == "drehen":
+        elif wahl == "2":
             if len(wetten) == 0:
                 print("Keine Wette gesetzt.")
             else:
@@ -144,9 +144,9 @@ def runde(spieler, name):
                     print("Game Over - dein Guthaben reicht nicht mehr zum Spielen.")
                 runde_laeuft = False
 
-        elif wahl == "abbrechen":
+        elif wahl == "3":
             print("Wetten gelöscht.")
             runde_laeuft = False
 
         else:
-            print("Bitte weiter, drehen oder abbrechen eingeben.")
+            print("mehr einsetzen (1) / drehen (2) / abbrechen? (3) ")
