@@ -1,15 +1,28 @@
+# ==================================================
+# roulette.py
+# Eine Runde Roulette: Wetten setzen, drehen oder abbrechen
+# ==================================================
+
 from hilfsdateien import auswertung
 from hilfsdateien import daten
+
+
+# --------------------------------------------------
+# Einstellungen
+# --------------------------------------------------
 
 MINDESTEINSATZ = 5
 ERLAUBTE_WOERTER = ["rot", "schwarz", "gerade", "ungerade"]
 
-#einlesen im loop schaut ob die Wette richtig eingegeben wird. mit.strip und.lower werden
-#  Falscheingaben korrigiert.
 
-def ist_gueltige_wette(eingabe):
+# --------------------------------------------------
+# Wette einlesen
+# --------------------------------------------------
+
+def ist_gueltige_wette(eingabe):  # prüft, ob die Eingabe eine erlaubte Wette ist
     if eingabe in ERLAUBTE_WOERTER:
         return True
+
     try:
         zahl = int(eingabe)
     except ValueError:
@@ -18,17 +31,26 @@ def ist_gueltige_wette(eingabe):
         return 0 <= zahl <= 36
 
 
+# Einlesen im Loop: schaut, ob die Wette richtig eingegeben wird.
+# Mit .strip() und .lower() werden Falscheingaben korrigiert.
 def wette_einlesen():
-    eingabe = input("Worauf setzt du? (0-36, rot, schwarz, gerade, ungerade):").strip().lower()
+    text = "Worauf setzt du? (0-36, rot, schwarz, gerade, ungerade): "
+    eingabe = input(text).strip().lower()
+
     while not ist_gueltige_wette(eingabe):
-        print("ungültige Zahl")
-        eingabe = input("Worauf setzt du? (0-36, rot, schwarz, gerade, ungerade):").strip().lower()
+        print("Ungültige Wette.")
+        eingabe = input(text).strip().lower()
 
     if eingabe in ERLAUBTE_WOERTER:
         return eingabe
     return int(eingabe)
 
-def ist_gueltiger_einsatz(eingabe, restguthaben):
+
+# --------------------------------------------------
+# Einsatz einlesen
+# --------------------------------------------------
+
+def ist_gueltiger_einsatz(eingabe, restguthaben):  # prüft, ob der Einsatz im erlaubten Bereich ist
     try:
         einsatz = int(eingabe)
     except ValueError:
@@ -38,37 +60,54 @@ def ist_gueltiger_einsatz(eingabe, restguthaben):
 
 
 def einsatz_einlesen(restguthaben):
-    text= f"Einsatz (CHF{MINDESTEINSATZ}bis{restguthaben}):"
+    text = f"Einsatz (CHF {MINDESTEINSATZ} bis {restguthaben}): "
     eingabe = input(text)
+
     while not ist_gueltiger_einsatz(eingabe, restguthaben):
-        print("ungültiger Einsatz")
+        print("Ungültiger Einsatz.")
         eingabe = input(text)
+
     return int(eingabe)
 
 
+# --------------------------------------------------
+# Wetten anzeigen
+# --------------------------------------------------
+
 def wetten_anzeigen(wetten, restguthaben):
+    print("-" * 40)
     print("Deine Wetten:")
+
     for wette in wetten:
-        print(f"CHF {wette['einsatz']} auf {wette['auf']}")
+        print(f"  CHF {wette['einsatz']} auf {wette['auf']}")
+
     print(f"Restguthaben: CHF {restguthaben}")
+    print("-" * 40)
+
+
+# --------------------------------------------------
+# Eine Runde spielen
+# --------------------------------------------------
 
 def runde(spieler, name):
     guthaben = spieler[name]["guthaben"]
-    
 
-if guthaben < MINDESTEINSATZ:
-    print("Game Over - Guthaben ist zu klein.")
-    return
+    if guthaben < MINDESTEINSATZ:
+        print("Game Over - Guthaben ist zu klein.")
+        return
 
-    #dictionary für die wetten wenn runde läuft und neue wette false dann runde wird beendet.
-    #loop um eine wette nach der anderen zu setzen:
-
+    # Liste für alle Wetten dieser Runde
     wetten = []
     restguthaben = guthaben
+
+    # Solange runde_laeuft True ist, läuft die Schleife weiter.
+    # neue_wette = True heisst: als Nächstes wird eine neue Wette eingelesen.
     runde_laeuft = True
     neue_wette = True
 
     while runde_laeuft:
+
+        # neue Wette einlesen und in die Liste legen
         if neue_wette:
             auf = wette_einlesen()
             einsatz = einsatz_einlesen(restguthaben)
@@ -76,30 +115,30 @@ if guthaben < MINDESTEINSATZ:
             restguthaben = restguthaben - einsatz
             wetten_anzeigen(wetten, restguthaben)
             neue_wette = False
-        wahl = input("weiter / drehen / abbrechen?")
 
-        if wahl == "weiter":
+        wahl = input("mehr einsetzen (1) / drehen (2) / abbrechen? (3) ")
+
+        if wahl == "1":
             if restguthaben < MINDESTEINSATZ:
                 print("Dein Guthaben reicht für keine weitere Wette.")
             else:
                 neue_wette = True
 
-        elif wahl == "drehen":
+        elif wahl == "2":
             if len(wetten) == 0:
-                print("Keine Wette gesetzt")
+                print("Keine Wette gesetzt.")
             else:
                 zahl = auswertung.drehen()
                 auswertung.auswerten(spieler, name, wetten, zahl)
                 daten.speichern(spieler)
+
                 if spieler[name]["guthaben"] < MINDESTEINSATZ:
-                    print("Game Over - dein Guthaben reicht nicht mehr zum spielen.")
+                    print("Game Over - dein Guthaben reicht nicht mehr zum Spielen.")
                 runde_laeuft = False
 
-        elif wahl == "abbrechen":
-            print("Wetten gelöscht")
+        elif wahl == "3":
+            print("Wetten gelöscht.")
             runde_laeuft = False
 
-    else:
-        print("Bitte weiter, drehen oder abbrechen eingeben.")
-
-
+        else:
+            print("Bitte weiter, drehen oder abbrechen eingeben.")
