@@ -92,14 +92,6 @@ def wetten_anzeigen(wetten, restguthaben):
 def runde(spieler, name):
     guthaben = spieler[name]["guthaben"]
 
-    print()
-    print("=" * 40)
-    print("ROULETTE".center(40))
-    print("-" * 40)
-    print(f"Guthaben:       CHF {guthaben}")
-    print(f"Mindesteinsatz: CHF {MINDESTEINSATZ}")
-    print("=" * 40)
-
     if guthaben < MINDESTEINSATZ:
         print("Game Over - Guthaben ist zu klein.")
         return
@@ -149,4 +141,4 @@ def runde(spieler, name):
             runde_laeuft = False
 
         else:
-            print("mehr einsetzen (1) / drehen (2) / abbrechen? (3) ")
+            print("Bitte weiter, drehen oder abbrechen eingeben.")
