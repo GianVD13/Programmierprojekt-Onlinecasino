@@ -32,8 +32,8 @@ def hauptmenü(spieler, name):
         if auswahl == 1:  # ruft die Funktion runde in roulette.py auf
             while True:  # Endlosschleife, endet nur mit break
                 roulette.runde(spieler, name)
-                wahl = input("Weiterspielen? (ja/nein): ").strip().lower()
-                if wahl != "ja":  # alles ausser ja heisst: zurück
+                wahl = input("Weiterspielen? (j/n): ").strip().lower()
+                if wahl != "j":  # alles ausser j heisst: zurück
                     break  # Schleife verlassen, zurück ins Hauptmenü
 
         elif auswahl == 2:  # ruft die Funktion statistik in konto.py auf
