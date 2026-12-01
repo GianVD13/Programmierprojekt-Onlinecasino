@@ -158,4 +158,4 @@ def runde(name):
         else:
             anzeige.fehler("Ungültige Eingabe, bitte 1, 2 oder 3 eingeben.")
     
-    return eintrag["guthaben"]  # NEU: aktuelles Guthaben an das Menü zurückgeben
+    return eintrag["guthaben"]  # aktuelles Guthaben an das Menü zurückgeben
