@@ -87,7 +87,12 @@ def hauptmenü(name):
         if auswahl == 1:  # ruft die Funktion runde in roulette.py auf
             while True:  # Endlosschleife, endet nur mit break
                 anzeige.bildschirm_leeren()
-                roulette.runde(name)
+                guthaben = roulette.runde(name)
+                
+                if guthaben < roulette.MINDESTEINSATZ:  # Game Over (US11)
+                    anzeige.weiter()
+                    break  # zurück ins Hauptmenü
+                
                 wahl = input("Weiterspielen? (j/n): ").strip().lower()
                 if wahl != "j":  # alles ausser j heisst: zurück
                     break  # Schleife verlassen, zurück ins Hauptmenü
