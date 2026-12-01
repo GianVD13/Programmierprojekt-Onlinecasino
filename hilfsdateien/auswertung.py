@@ -64,13 +64,10 @@ def auszahlung(wette, zahl):  # berechnet, wie viel eine Wette zurückgibt (US07
 # --------------------------------------------------
 
 def auswerten(spieler, name, wetten, zahl):  # wertet eine ganze Runde aus (US09 + US10)
-    print()
-    print("=" * 40)
-    print("ERGEBNIS".center(40))
-    print("-" * 40)
+    anzeige.titel("ERGEBNIS")
     anzeige.kugel_rollt()
     print(f"Die Kugel fällt auf: {anzeige.zahl_feld(zahl, farbe(zahl))} ({farbe(zahl)})")
-    print("-" * 40)
+    anzeige.linie()
 
     gesetzt = 0  # Summe aller Einsätze dieser Runde
     ausbezahlt = 0  # Summe aller Auszahlungen dieser Runde
@@ -99,6 +96,6 @@ def auswerten(spieler, name, wetten, zahl):  # wertet eine ganze Runde aus (US09
         spieler[name]["verluste"] = spieler[name]["verluste"] + 1
 
     neues_guthaben = spieler[name]["guthaben"]  # für die Ausgabe
-    print("-" * 40)
+    anzeige.linie()
     print(f"Neues Guthaben: {anzeige.guthaben_farbig(neues_guthaben)}")  # grün ab 100, sonst rot
-    print("=" * 40)
+    anzeige.linie()

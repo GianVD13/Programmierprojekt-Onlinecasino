@@ -5,6 +5,7 @@
 
 from hilfsdateien import auswertung
 from hilfsdateien import daten
+from hilfsdateien import anzeige  # für Titel, Linien und farbige Meldungen
 
 
 # --------------------------------------------------
@@ -38,7 +39,7 @@ def wette_einlesen():
     eingabe = input(text).strip().lower()
 
     while not ist_gueltige_wette(eingabe):
-        print("Ungültige Wette.")
+        anzeige.fehler("Ungültige Wette.")
         eingabe = input(text).strip().lower()
 
     if eingabe in ERLAUBTE_WOERTER:
@@ -64,7 +65,7 @@ def einsatz_einlesen(restguthaben):
     eingabe = input(text)
 
     while not ist_gueltiger_einsatz(eingabe, restguthaben):
-        print("Ungültiger Einsatz.")
+        anzeige.fehler("Ungültiger Einsatz.")
         eingabe = input(text)
 
     return int(eingabe)
@@ -75,14 +76,14 @@ def einsatz_einlesen(restguthaben):
 # --------------------------------------------------
 
 def wetten_anzeigen(wetten, restguthaben):
-    print("-" * 40)
+    anzeige.linie()
     print("Deine Wetten:")
 
     for wette in wetten:
         print(f"  CHF {wette['einsatz']} auf {wette['auf']}")
 
     print(f"Restguthaben: CHF {restguthaben}")
-    print("-" * 40)
+    anzeige.linie()
 
 
 # --------------------------------------------------
@@ -94,8 +95,12 @@ def runde(name):
     eintrag = spieler[name]
     guthaben = eintrag["guthaben"]
 
+    anzeige.titel("ROULETTE")
+    print(f"Guthaben: {anzeige.guthaben_farbig(guthaben)}")
+    anzeige.linie()
+
     if guthaben < MINDESTEINSATZ:
-        print("Game Over - Guthaben ist zu klein.")
+        anzeige.fehler("Game Over - Guthaben ist zu klein.")
         return
 
     # Liste für alle Wetten dieser Runde
@@ -118,29 +123,37 @@ def runde(name):
             wetten_anzeigen(wetten, restguthaben)
             neue_wette = False
 
-        wahl = input("mehr einsetzen (1) / drehen (2) / abbrechen? (3) ")
+        print("1  Mehr einsetzen")
+        print("2  Drehen")
+        print("3  Abbrechen")
 
-        if wahl == "1":
+        try:  # versuchen, die Eingabe in eine Zahl umzuwandeln
+            wahl = int(input("Auswahl (1, 2, 3): "))
+        except ValueError:  # z.B. "abc" oder nur Enter
+            anzeige.fehler("Ungültige Eingabe, bitte 1, 2 oder 3 eingeben.")
+            continue  # Menü nochmals anzeigen
+
+        if wahl == 1:
             if restguthaben < MINDESTEINSATZ:
-                print("Dein Guthaben reicht für keine weitere Wette.")
+                anzeige.fehler("Dein Guthaben reicht für keine weitere Wette.")
             else:
                 neue_wette = True
 
-        elif wahl == "2":
+        elif wahl == 2:
             if len(wetten) == 0:
-                print("Keine Wette gesetzt.")
+                anzeige.fehler("Keine Wette gesetzt.")
             else:
                 zahl = auswertung.drehen()
                 auswertung.auswerten(spieler, name, wetten, zahl)
                 daten.speichern(spieler)
 
                 if eintrag["guthaben"] < MINDESTEINSATZ:
-                    print("Game Over - dein Guthaben reicht nicht mehr zum Spielen.")
+                    anzeige.fehler("Game Over - dein Guthaben reicht nicht mehr zum Spielen.")
                 runde_laeuft = False
 
-        elif wahl == "3":
+        elif wahl == 3:
             print("Wetten gelöscht.")
             runde_laeuft = False
 
         else:
-            print("Bitte weiter, drehen oder abbrechen eingeben.")
+            anzeige.fehler("Ungültige Eingabe, bitte 1, 2 oder 3 eingeben.")
