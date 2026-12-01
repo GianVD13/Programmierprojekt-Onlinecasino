@@ -79,4 +79,4 @@ def kugel_rollt():  # kurze Animation, bevor das Ergebnis kommt
         zufall = random.randint(0, 36)
         print(f"\rDie Kugel rollt ... {zufall:2}", end="")  # \r = an den Zeilenanfang zurück
         time.sleep(0.1 + i * 0.02)  # wird immer etwas langsamer, wie eine echte Kugel
-    print()  # Zeilenumbruch nach der Animation
+    print("\r" + " " * 40 + "\r", end="")  # Animationszeile mit 40 Leerzeichen überschreiben

@@ -294,14 +294,17 @@ Noah;roulette99;1340;5;2;3
 ### 📂 Repository-Struktur
 
 ```
-OnlineCasino/
-├── main.py          # Startmenü, Hauptmenü, Programmablauf
-├── daten.py         # spieler.txt lesen und speichern
-├── konto.py         # Registrieren und Login
-├── roulette.py      # Wetten setzen, drehen, Gewinne berechnen
-├── auswertung.py    # Statistik und Game Over
-├── spieler.txt      # Spielerdaten (wird automatisch erstellt)
-└── README.md        # Projektbeschreibung
+Onlinecasino/
+├── main.py              # Startet das Programm
+├── README.md            # Projektbeschreibung
+└── hilfsdateien/
+    ├── menu.py          # Startmenü und Hauptmenü
+    ├── konto.py         # Registrieren, Login und Statistik
+    ├── roulette.py      # Wette und Einsatz einlesen, Runde spielen, Game Over
+    ├── auswertung.py    # Drehen, Farbe bestimmen, Gewinne berechnen
+    ├── anzeige.py       # Farben, Titel, Linien und Kugel-Animation
+    ├── daten.py         # spieler.txt lesen und speichern
+    └── spieler.txt      # Spielerdaten (wird automatisch erstellt)
 ```
 
 ### Programm starten

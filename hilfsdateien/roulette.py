@@ -131,7 +131,7 @@ def runde(name):
             else:
                 neue_wette = True
 
-        elif wahl == 2:
+        elif wahl == "2":
             if len(wetten) == 0:
                 anzeige.fehler("Keine Wette gesetzt.")
             else:
@@ -143,7 +143,7 @@ def runde(name):
                     anzeige.fehler("Game Over - dein Guthaben reicht nicht mehr zum Spielen.")
                 runde_laeuft = False
 
-        elif wahl == 3:
+        elif wahl == "3":
             print("Wetten gelöscht.")
             runde_laeuft = False
 
