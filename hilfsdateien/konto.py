@@ -3,6 +3,7 @@
 # Registrieren, Login und Statistik der Spieler
 # ==================================================
 
+from hilfsdateien import anzeige  # für Titel, Linien und farbige Meldungen
 from hilfsdateien import daten
 
 
@@ -10,30 +11,29 @@ from hilfsdateien import daten
 # Registrieren
 # --------------------------------------------------
 
-def registrieren(spieler):
-    print()
-    print("=" * 40)
-    print("REGISTRIEREN".center(40))
-    print("=" * 40)
+def registrieren():
+    anzeige.titel("REGISTRIEREN")
 
     # Benutzername eingeben
     print("Zum abbrechen 1 eingeben")
     print("Benutzername muss mindestens zwei Zeichen lang sein.")
     benutzername = input("Gib deinen neuen Benutzernamen ein: ")
 
+    spieler = daten.laden()
+
     while True:
         if benutzername == "1":
-            print("Registrierung abgebrochen")
+            anzeige.fehler("Registrierung abgebrochen")
             return
         elif len(benutzername) < 2:
-            print("Benutzername zu kurz")
+            anzeige.fehler("Benutzername zu kurz")
         elif benutzername.lower() in spieler:
-            print("Benutzername bereits vorhanden")
+            anzeige.fehler("Benutzername bereits vorhanden")
         else:
             break
         benutzername = input("Gib deinen neuen Benutzernamen ein: ")
         
-    print("-" * 40)
+    anzeige.linie()
 
     # Passwort eingeben
     print("Zum abbrechen 1 eingeben")
@@ -42,10 +42,10 @@ def registrieren(spieler):
 
     while True:
         if passwort == "1":
-            print("Registrierung abgebrochen")
+            anzeige.fehler("Registrierung abgebrochen")
             return
         elif len(passwort) < 6:
-            print("Passwort zu kurz")
+            anzeige.fehler("Passwort zu kurz")
         else:
             break
         passwort = input("Gib dein neues Passwort ein: ")
@@ -62,32 +62,32 @@ def registrieren(spieler):
 
     daten.speichern(spieler)  # Spieler in die Datei speichern
 
-    print("-" * 40)
-    print("Benutzer erstellt.")
+    anzeige.linie()
+    anzeige.erfolg("Benutzer erstellt.")
     print("Startguthaben: CHF 100")
-    print("=" * 40)
+    anzeige.linie()
 
 
 # --------------------------------------------------
 # Login
 # --------------------------------------------------
 
-def login(spieler):
-    print()
-    print("=" * 40)
-    print("LOGIN".center(40))
-    print("=" * 40)
+def login():
+    anzeige.titel("LOGIN")
+
+    spieler = daten.laden()
 
     # Benutzername prüfen
     print("Zum abbrechen 1 eingeben")
     benutzer_eingabe = input("Gib deinen Benutzernamen ein: ")
 
+
     while True:
         if benutzer_eingabe == "1":
-            print("Login abgebrochen")
+            anzeige.fehler("Login abgebrochen")
             return
         elif benutzer_eingabe.lower() not in spieler:
-            print("Login fehlgeschlagen, Benutzer nicht vorhanden.")
+            anzeige.fehler("Login fehlgeschlagen, Benutzer nicht vorhanden.")
         else:
             break
         benutzer_eingabe = input("Gib deinen Benutzernamen ein: ")
@@ -99,16 +99,16 @@ def login(spieler):
 
     while True:
         if passwort_eingabe == "1":
-            print("Login abgebrochen")
+            anzeige.fehler("Login abgebrochen")
             return
         elif passwort_eingabe != spieler[name]["passwort"]:
-            print("Passwort falsch.")
+            anzeige.fehler("Passwort falsch.")
         else:
             break
         passwort_eingabe = input("Gib dein Passwort ein: ")
 
-    print("-" * 40)
-    print("Login erfolgreich.")
+    anzeige.linie()
+    anzeige.erfolg("Login erfolgreich.")
     return name
 
 
@@ -116,14 +116,13 @@ def login(spieler):
 # Statistik
 # --------------------------------------------------
 
-def statistik(spieler, name):
-    print()
-    print("=" * 40)
-    print("STATISTIK".center(40))
-    print("-" * 40)
-    print("Spieler:      ", spieler[name]["name"])
-    print("Guthaben:      CHF", spieler[name]["guthaben"])
-    print("Anzahl Spiele:", spieler[name]["spiele"])
-    print("Gewinne:      ", spieler[name]["gewinne"])
-    print("Verluste:     ", spieler[name]["verluste"])
-    print("=" * 40)
+def statistik(name):
+    spieler = daten.laden()
+    anzeige.titel("STATISTIK")
+    eintrag = spieler[name]  # nur die Daten des eingeloggten Spielers
+    print(f"Spieler:       {eintrag['name']}")
+    print(f"Guthaben:      {anzeige.guthaben_farbig(eintrag['guthaben'])}")
+    print(f"Anzahl Spiele: {eintrag['spiele']}")
+    print(f"Gewinne:       {eintrag['gewinne']}")
+    print(f"Verluste:      {eintrag['verluste']}")
+    anzeige.linie()

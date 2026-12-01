@@ -4,6 +4,7 @@
 # ==================================================
 
 import random  # Modul für Zufallszahlen
+from hilfsdateien import anzeige  # für Farben und Animation
 
 
 # --------------------------------------------------
@@ -63,12 +64,10 @@ def auszahlung(wette, zahl):  # berechnet, wie viel eine Wette zurückgibt (US07
 # --------------------------------------------------
 
 def auswerten(spieler, name, wetten, zahl):  # wertet eine ganze Runde aus (US09 + US10)
-    print()
-    print("=" * 40)
-    print("ERGEBNIS".center(40))
-    print("-" * 40)
-    print(f"Die Kugel fällt auf: {zahl} ({farbe(zahl)})")  # z.B. "14 (Rot)"
-    print("-" * 40)
+    anzeige.titel("ERGEBNIS")
+    anzeige.kugel_rollt()
+    print(f"Die Kugel fällt auf: {anzeige.zahl_feld(zahl, farbe(zahl))} ({farbe(zahl)})")
+    anzeige.linie()
 
     gesetzt = 0  # Summe aller Einsätze dieser Runde
     ausbezahlt = 0  # Summe aller Auszahlungen dieser Runde
@@ -79,9 +78,9 @@ def auswerten(spieler, name, wetten, zahl):  # wertet eine ganze Runde aus (US09
         einsatz = wette["einsatz"]  # für die Ausgabe
 
         if betrag > 0:  # Wette hat gewonnen
-            print(f"  CHF {einsatz} auf {auf}: gewonnen, du bekommst CHF {betrag}")
+            anzeige.erfolg(f"  CHF {einsatz} auf {auf}: gewonnen, du bekommst CHF {betrag}")  # grün
         else:  # Wette hat verloren
-            print(f"  CHF {einsatz} auf {auf}: verloren")
+            anzeige.fehler(f"  CHF {einsatz} auf {auf}: verloren")  # rot
 
         gesetzt = gesetzt + einsatz  # Einsatz dazuzählen
         ausbezahlt = ausbezahlt + betrag  # Auszahlung dazuzählen
@@ -97,6 +96,6 @@ def auswerten(spieler, name, wetten, zahl):  # wertet eine ganze Runde aus (US09
         spieler[name]["verluste"] = spieler[name]["verluste"] + 1
 
     neues_guthaben = spieler[name]["guthaben"]  # für die Ausgabe
-    print("-" * 40)
-    print(f"Neues Guthaben: CHF {neues_guthaben}")
-    print("=" * 40)
+    anzeige.linie()
+    print(f"Neues Guthaben: {anzeige.guthaben_farbig(neues_guthaben)}")  # grün ab 100, sonst rot
+    anzeige.linie()

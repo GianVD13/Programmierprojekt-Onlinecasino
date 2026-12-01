@@ -1,9 +1,340 @@
-Aufteilung Projektarbeit Online Casino
+# 🎰 Online Casino – Roulette (Konsole)
 
-Jonas = main.py + daten.py
+Projektarbeit im Modul **Programmieren Grundlagen**, FHNW, BSc BIT.
 
-Ruben = konto.py
+**Team:** Jonas Ruf, Ruben Macartney, Gian von Dach, Noah Schenker
 
-Gian = roulette.py
+---
 
-Noah = auswertung.py
+## 📝 Analyse
+
+### Problem
+
+Wer Roulette spielen möchte, braucht ein Casino oder eine Online-Plattform mit echtem Geld. Das Spiel ist so nicht ohne Risiko ausprobierbar. Wer von Hand spielt, verrechnet sich ausserdem leicht bei den Gewinnen, und der Kontostand und die Statistik über mehrere Spielabende gehen verloren.
+
+### Szenario
+
+Das Online Casino löst diesen Teil des Problems: Eine Person startet das Programm, erstellt ein Konto mit Spielgeld (CHF 100 Startguthaben) und spielt Roulette in der Konsole. Das Programm prüft alle Einsätze, berechnet die Gewinne automatisch und speichert Guthaben und Statistik in einer Datei, damit beim nächsten Login alles wieder da ist.
+
+---
+
+## 👤 Rollen
+
+| Rolle | Beschreibung |
+|---|---|
+| Besucher | Hat das Programm gestartet, ist aber noch nicht eingeloggt. |
+| Spieler | Hat ein Konto, ist eingeloggt und spielt Roulette. |
+
+---
+
+## 📖 User Stories
+
+Aufbau: *Als \<Rolle\> möchte ich \<Funktion\>, damit \<Nutzen\>.*
+
+Alle Beträge sind in Schweizer Franken (CHF). Die Beispiele verwenden folgende Roulette-Regeln:
+
+| Wette | Gewinnt, wenn … | Auszahlung (inkl. Einsatz) |
+|---|---|---|
+| Einzelne Zahl (0–36) | genau diese Zahl fällt | 36 × Einsatz |
+| Rot / Schwarz | die gefallene Zahl diese Farbe hat | 2 × Einsatz |
+| Gerade / Ungerade | die gefallene Zahl gerade bzw. ungerade ist (nicht 0) | 2 × Einsatz |
+
+Rote Zahlen: 1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36. Alle anderen Zahlen ausser 0 sind schwarz. Die 0 ist grün.
+
+### US01: Startmenü
+
+Als Besucher möchte ich beim Start ein Menü sehen, in dem ich mich registrieren, einloggen oder das Programm beenden kann, damit ich weiss, was ich machen kann.
+
+**Akzeptanzkriterien**
+
+- Das Startmenü zeigt die Optionen `1) Registrieren`, `2) Login` und `3) Beenden`.
+- Ich wähle eine Option, indem ich die Nummer eingebe.
+- Gegeben das Startmenü wird angezeigt, wenn ich `3` eingebe, dann erscheint `Auf Wiedersehen!` und das Programm wird beendet.
+- Gegeben das Startmenü wird angezeigt, wenn ich `5` oder `abc` eingebe, dann erscheint `Ungültige Eingabe` und das Menü wird nochmals angezeigt.
+
+### US02: Registrieren
+
+Als Besucher möchte ich mich mit Benutzername und Passwort registrieren, damit ich ein eigenes Spielerkonto habe.
+
+**Akzeptanzkriterien**
+
+- Der Benutzername darf nicht leer sein.
+- Der Benutzername darf nur einmal vorkommen. Gross- und Kleinschreibung spielt keine Rolle (`Ruben` und `ruben` gelten als gleicher Name).
+- Gegeben ein Konto `Ruben` existiert, wenn ich mich als `ruben` registriere, dann erscheint `Benutzername existiert bereits`.
+- Das Passwort muss mindestens 6 Zeichen lang sein. Gebe ich `abc12` (5 Zeichen) ein, erscheint `Passwort zu kurz` und ich muss es nochmals eingeben.
+- Jedes neue Konto bekommt genau CHF 100 Startguthaben.
+- Wenn alles stimmt, erscheint `Konto erstellt` und ich komme zurück ins Startmenü.
+
+### US03: Login
+
+Als Spieler möchte ich mich mit Benutzername und Passwort einloggen, damit ich auf mein Konto und mein Guthaben zugreifen kann.
+
+**Akzeptanzkriterien**
+
+- Mit richtigen Daten komme ich ins Hauptmenü und sehe meinen Namen und mein Guthaben.
+- Beim Benutzernamen ist Gross-/Kleinschreibung egal, beim Passwort nicht.
+- Bei falschem Benutzernamen oder Passwort erscheint `Benutzername oder Passwort falsch`, ich werde nicht eingeloggt und kann es nochmals versuchen.
+- Gegeben ich habe beim letzten Mal mit CHF 40 aufgehört, wenn ich mich wieder einlogge, dann habe ich CHF 40 und nicht wieder CHF 100.
+
+### US04: Hauptmenü
+
+Als eingeloggter Spieler möchte ich ein Hauptmenü sehen, damit ich weiss, was ich machen kann.
+
+**Akzeptanzkriterien**
+
+- Das Hauptmenü wird nach dem Login angezeigt.
+- Oben steht mein aktuelles Guthaben, z. B. `Guthaben: CHF 100`.
+- Es gibt die Optionen `1) Roulette spielen`, `2) Statistik anzeigen` und `3) Ausloggen`.
+- Bei `3` werde ich ausgeloggt und komme zurück ins Startmenü.
+- Bei einer falschen Eingabe (z. B. `7` oder `abc`) erscheint `Ungültige Eingabe` und das Menü wird nochmals angezeigt.
+- Nach einer Runde Roulette oder nach der Statistik komme ich wieder ins Hauptmenü.
+
+### US05: Mehrere Wetten pro Runde
+
+Als Spieler möchte ich in einer Runde mehrere Wetten setzen können, damit ich mehrere Chancen auf einen Gewinn habe.
+
+**Akzeptanzkriterien**
+
+- Ich kann in einer Runde so viele Wetten setzen, wie ich will, z. B. CHF 10 auf die Zahl 6 und CHF 25 auf Rot.
+- Nach jeder Wette sehe ich alle meine Wetten dieser Runde und wie viel Guthaben ich noch zur Verfügung habe.
+- Ich kann wählen: weitere Wette setzen, drehen oder abbrechen.
+- Wenn ich drehen will, ohne eine Wette gesetzt zu haben, erscheint `Keine Wette gesetzt`.
+- Wenn ich abbreche, werden alle Wetten dieser Runde gelöscht und mein Guthaben bleibt gleich.
+
+### US06: Einsatz eingeben
+
+Als Spieler möchte ich, dass mein Einsatz geprüft wird, damit ich nicht mehr setzen kann, als ich habe.
+
+**Akzeptanzkriterien**
+
+- Der Einsatz muss eine ganze Zahl sein (z. B. `10`, nicht `7.5`).
+- Der Mindesteinsatz ist CHF 5 pro Wette.
+- Alle Einsätze einer Runde zusammen dürfen nicht höher als mein Guthaben sein.
+- Gegeben ich habe CHF 100 und schon CHF 35 gesetzt, wenn ich CHF 70 setze, dann erscheint `Nicht genug Guthaben`. CHF 65 wäre noch erlaubt.
+- Bei `4`, `0`, `-10`, `7.5` oder `abc` erscheint `Ungültiger Einsatz` und ich muss den Einsatz nochmals eingeben.
+
+### US07: Auf eine Zahl setzen
+
+Als Spieler möchte ich auf eine einzelne Zahl setzen, damit ich auf einen hohen Gewinn spielen kann.
+
+**Akzeptanzkriterien**
+
+- Ich kann nur Zahlen von 0 bis 36 wählen.
+- Bei `37`, `45`, `-1` oder `abc` erscheint `Ungültige Zahl` und ich muss die Zahl nochmals eingeben.
+- Fällt meine Zahl, bekomme ich das 35-Fache meines Einsatzes plus meinen Einsatz zurück.
+- Gegeben ich setze CHF 10 auf die Zahl 17, wenn die 17 fällt, dann bekomme ich CHF 360 zurück.
+
+### US08: Auf Farbe oder Gerade/Ungerade setzen
+
+Als Spieler möchte ich auf Rot/Schwarz oder Gerade/Ungerade setzen, damit ich eine höhere Gewinnchance habe.
+
+**Akzeptanzkriterien**
+
+- Ich kann zwischen `rot`, `schwarz`, `gerade` und `ungerade` wählen.
+- Bei einer anderen Eingabe (z. B. `grün` oder `blau`) erscheint `Ungültige Eingabe`.
+- Wenn ich gewinne, bekomme ich den doppelten Einsatz zurück (CHF 10 Einsatz ergibt CHF 20).
+- Gegeben ich setze auf Rot, Schwarz, Gerade oder Ungerade, wenn die 0 fällt, dann verliere ich den Einsatz.
+
+### US09: Roulette drehen und Ergebnis sehen
+
+Als Spieler möchte ich das Roulette drehen und sehen, welche Zahl gefallen ist, damit ich weiss, ob ich gewonnen oder verloren habe.
+
+**Akzeptanzkriterien**
+
+- Die Zahl ist zufällig zwischen 0 und 36.
+- Die Zahl wird mit der Farbe angezeigt, z. B. `14 (Rot)` oder `0 (Grün)`.
+- Für jede Wette steht, ob sie gewonnen oder verloren hat.
+- Danach wird das neue Guthaben angezeigt.
+
+| Gegeben diese Wetten (Guthaben CHF 100) | Gefallene Zahl | Ergebnis pro Wette | Neues Guthaben |
+|---|---|---|---|
+| CHF 10 auf 6, CHF 25 auf Rot, CHF 35 auf 14 (zusammen CHF 70) | 14 (Rot) | 6 verliert, Rot +50, 14 +1260 | CHF 1340 |
+| CHF 10 auf 6, CHF 25 auf Rot, CHF 35 auf 14 (zusammen CHF 70) | 0 (Grün) | alle verlieren | CHF 30 |
+| CHF 20 auf Gerade | 7 (Rot) | Gerade verliert | CHF 80 |
+
+### US10: Statistik anzeigen
+
+Als Spieler möchte ich meine Statistik sehen, damit ich weiss, wie oft ich gewonnen und verloren habe.
+
+**Akzeptanzkriterien**
+
+- Angezeigt werden die Anzahl Spiele, Gewinne und Verluste.
+- Eine Drehung zählt als ein Spiel, auch wenn ich mehrere Wetten gesetzt habe.
+- Ein Spiel zählt als Gewinn, wenn ich mehr zurückbekomme, als ich gesetzt habe. Sonst ist es ein Verlust.
+- Bei einem neuen Konto steht alles auf 0.
+- Abgebrochene Runden zählen nicht.
+- Die Statistik bleibt auch nach dem Ausloggen gespeichert.
+
+### US11: Game Over
+
+Als Spieler möchte ich eine «Game Over»-Meldung bekommen, wenn mein Guthaben nicht mehr reicht, damit ich weiss, dass ich nicht mehr spielen kann.
+
+**Akzeptanzkriterien**
+
+- Gegeben mein Guthaben ist kleiner als CHF 5 (Mindesteinsatz), dann erscheint die Meldung `Game Over`.
+- Mit genau CHF 5 kann ich noch spielen.
+- Wenn ich im Hauptmenü Roulette wähle, erscheint wieder `Game Over` und ich kann nicht wetten.
+- Statistik anzeigen und Ausloggen funktionieren weiterhin.
+- Ich bekomme kein neues Startguthaben.
+
+### US12: Spielerdaten speichern
+
+Als Spieler möchte ich, dass meine Daten in einer Datei gespeichert werden, damit sie nach dem Beenden des Programms nicht verloren gehen.
+
+**Akzeptanzkriterien**
+
+- Alle Spieler werden in der Datei `spieler.txt` gespeichert.
+- Pro Spieler gibt es eine Zeile im Format `Benutzername;Passwort;Guthaben;Spiele;Gewinne;Verluste`, z. B. `Ruben;geheim1;100;0;0;0`.
+- Die Datei wird beim Start des Programms gelesen.
+- Nach der Registrierung und nach jeder Runde wird die Datei gespeichert.
+- Gegeben `spieler.txt` existiert nicht, wenn das Programm startet, dann wird sie neu erstellt und das Programm stürzt nicht ab.
+- Gegeben `spieler.txt` enthält die Zeile `Gian;pw1234;abc;0;0;0`, wenn die Datei geladen wird, dann wird diese Zeile übersprungen und alle anderen Spieler werden trotzdem geladen.
+
+### Use Cases
+
+- Registrieren und Einloggen
+- Wetten setzen (Zahl, Farbe, Gerade/Ungerade)
+- Roulette drehen und Ergebnis anzeigen
+- Statistik anzeigen
+- Spielerdaten speichern und laden (`spieler.txt`)
+
+---
+
+## ✅ Projektanforderungen
+
+Jede App muss die folgenden drei Kriterien erfüllen (siehe Projektrichtlinien auf Moodle):
+
+1. Interaktive App (Konsoleneingabe)
+2. Datenvalidierung (Eingaben prüfen)
+3. Dateiverarbeitung (lesen/schreiben)
+
+### 1. Interaktive App (Konsoleneingabe)
+
+Das Programm läuft komplett in der Konsole. Die Benutzer können:
+
+- sich registrieren, einloggen und ausloggen
+- mehrere Wetten pro Runde setzen
+- das Roulette drehen und das Ergebnis mit Farbe sehen
+- ihre Statistik anzeigen
+- das Programm über das Startmenü beenden
+
+### 2. Datenvalidierung
+
+Alle Eingaben werden geprüft, damit das Programm nicht abstürzt und keine falschen Werte gespeichert werden.
+
+**Menüauswahl** (`main.py`): Nur die angezeigten Nummern sind erlaubt.
+
+```python
+if auswahl not in ["1", "2", "3"]:
+    print("Ungültige Eingabe")
+    continue
+```
+
+**Passwortlänge** (`konto.py`): Das Passwort muss mindestens 6 Zeichen haben.
+
+```python
+if len(passwort) < 6:
+    print("Passwort zu kurz")
+    continue
+```
+
+**Einsatz** (`roulette.py`): Ganze Zahl, mindestens CHF 5, nicht mehr als das verfügbare Guthaben.
+
+```python
+if not einsatz.isdigit() or int(einsatz) < 5:
+    print("Ungültiger Einsatz")
+    continue
+if gesetzt + int(einsatz) > guthaben:
+    print("Nicht genug Guthaben")
+    continue
+```
+
+**Zahl** (`roulette.py`): Nur Zahlen von 0 bis 36.
+
+```python
+if not zahl.isdigit() or int(zahl) > 36:
+    print("Ungültige Zahl")
+    continue
+```
+
+**Datei** (`daten.py`): Fehlerhafte Zeilen in `spieler.txt` werden übersprungen.
+
+```python
+try:
+    guthaben = int(teile[2])
+except ValueError:
+    continue
+```
+
+### 3. Dateiverarbeitung
+
+Das Programm liest und schreibt die Datei `spieler.txt`.
+
+- **Lesen:** beim Programmstart werden alle Spieler geladen. Existiert die Datei nicht, wird sie neu erstellt.
+- **Schreiben:** nach jeder Registrierung und nach jeder Runde wird die Datei gespeichert.
+
+Beispiel `spieler.txt`:
+
+```
+Ruben;geheim1;100;0;0;0
+Jonas;passwort;40;12;3;9
+Noah;roulette99;1340;5;2;3
+```
+
+---
+
+## ⚙️ Implementierung
+
+### Technologie
+
+- Python 3.x
+- Umgebung: GitHub Codespaces
+- Keine externen Bibliotheken
+
+### 📂 Repository-Struktur
+
+```
+OnlineCasino/
+├── main.py          # Startmenü, Hauptmenü, Programmablauf
+├── daten.py         # spieler.txt lesen und speichern
+├── konto.py         # Registrieren und Login
+├── roulette.py      # Wetten setzen, drehen, Gewinne berechnen
+├── auswertung.py    # Statistik und Game Over
+├── spieler.txt      # Spielerdaten (wird automatisch erstellt)
+└── README.md        # Projektbeschreibung
+```
+
+### Programm starten
+
+1. Repository in GitHub Codespaces öffnen
+2. Terminal öffnen
+3. Ausführen:
+
+```
+python3 main.py
+```
+
+### Verwendete Bibliotheken
+
+- **random:** zum Ziehen der Roulette-Zahl zwischen 0 und 36 (`random.randint(0, 36)`).
+- **os:** zum Prüfen, ob `spieler.txt` schon existiert.
+
+Beide Bibliotheken gehören zur Python-Standardbibliothek, es muss also nichts installiert werden.
+
+---
+
+## 👥 Team & Beiträge
+
+| Name | Beitrag |
+|---|---|
+| Jonas Ruf | `main.py` (Start- und Hauptmenü, Programmablauf) und `daten.py` (Spielerdaten lesen und speichern) |
+| Ruben Macartney | `konto.py` (Registrieren und Login) |
+| Gian von Dach | `roulette.py` (Wetten, Einsatzprüfung, Drehen, Gewinnberechnung) |
+| Noah Schenker | `auswertung.py` (Statistik und Game Over) |
+
+---
+
+## 📝 Lizenz
+
+Dieses Projekt wurde zu Lernzwecken im Modul Programmieren Grundlagen erstellt.
+MIT License
