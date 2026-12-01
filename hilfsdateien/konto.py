@@ -10,7 +10,7 @@ from hilfsdateien import daten
 # Registrieren
 # --------------------------------------------------
 
-def registrieren(spieler):
+def registrieren():
     print()
     print("=" * 40)
     print("REGISTRIEREN".center(40))
@@ -20,6 +20,8 @@ def registrieren(spieler):
     print("Zum abbrechen 1 eingeben")
     print("Benutzername muss mindestens zwei Zeichen lang sein.")
     benutzername = input("Gib deinen neuen Benutzernamen ein: ")
+
+    spieler = daten.laden()
 
     while True:
         if benutzername == "1":
@@ -72,15 +74,18 @@ def registrieren(spieler):
 # Login
 # --------------------------------------------------
 
-def login(spieler):
+def login():
     print()
     print("=" * 40)
     print("LOGIN".center(40))
     print("=" * 40)
 
+    spieler = daten.laden()
+
     # Benutzername prüfen
     print("Zum abbrechen 1 eingeben")
     benutzer_eingabe = input("Gib deinen Benutzernamen ein: ")
+
 
     while True:
         if benutzer_eingabe == "1":
@@ -116,7 +121,8 @@ def login(spieler):
 # Statistik
 # --------------------------------------------------
 
-def statistik(spieler, name):
+def statistik(name):
+    spieler = daten.laden()
     print()
     print("=" * 40)
     print("STATISTIK".center(40))
