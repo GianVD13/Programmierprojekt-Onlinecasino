@@ -4,6 +4,7 @@
 # ==================================================
 
 DATEI = "hilfsdateien/spieler.txt"  # Pfad zur Datei, nur hier festgelegt (Programm aus dem Hauptordner starten)
+ZAHLEN_DATEI = "hilfsdateien/letzte_zahlen.json" # Pfad zur json Datei
 
 
 # --------------------------------------------------
@@ -50,7 +51,7 @@ def zeile_erstellen(eintrag):  # macht aus einem Spieler-Dictionary eine Textzei
 
 
 # --------------------------------------------------
-# Laden und Speichern
+# Laden und Speichern txt
 # --------------------------------------------------
 
 def laden():  # liest alle Spieler aus der Datei
@@ -80,3 +81,13 @@ def speichern(spieler):  # schreibt alle Spieler in die Datei
     with open(DATEI, "w", encoding="utf-8") as datei:  # "w" überschreibt die ganze Datei
         for eintrag in spieler.values():  # jeden Spieler durchgehen (nur die Werte)
             datei.write(zeile_erstellen(eintrag))  # Spieler als Zeile in die Datei schreiben
+
+
+# --------------------------------------------------
+# Laden und Speichern json
+# --------------------------------------------------
+
+def zahl_speichern(zahl):
+    with open(ZAHLEN_DATEI, "w", encoding="utf-8") as datei:
+        datei.write(str(zahl))
+

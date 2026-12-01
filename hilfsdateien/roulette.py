@@ -136,8 +136,10 @@ def runde(name):
                 anzeige.fehler("Keine Wette gesetzt.")
             else:
                 zahl = auswertung.drehen()
+                daten.zahl_speichern(zahl)
                 auswertung.auswerten(spieler, name, wetten, zahl)
                 daten.speichern(spieler)
+            
 
                 if eintrag["guthaben"] < MINDESTEINSATZ:
                     anzeige.fehler("Game Over - dein Guthaben reicht nicht mehr zum Spielen.")
