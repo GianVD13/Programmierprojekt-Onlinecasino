@@ -116,6 +116,7 @@ def runde(spieler, name):
             wetten_anzeigen(wetten, restguthaben)
             neue_wette = False
 
+        #Try eingabuen, damit nur zahlen erlaubt sind
         wahl = input("mehr einsetzen (1) / drehen (2) / abbrechen? (3) ")
 
         if wahl == "1":

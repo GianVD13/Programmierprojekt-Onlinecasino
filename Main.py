@@ -27,6 +27,7 @@ def hauptmenü(spieler, name):
         print("3  Ausloggen")
         print("=" * 40)
 
+        #mit try, nur int möglich. Sonst absturz
         auswahl = int(input("Auswahl (1, 2, 3): "))
 
         if auswahl == 1:  # ruft die Funktion runde in roulette.py auf
@@ -65,6 +66,7 @@ def startmenü(spieler):
         print("3  Beenden")
         print("=" * 40)
 
+        #mit try, nur int möglich. Sonst absturz
         auswahl = int(input("Auswahl (1, 2, 3): "))
 
         if auswahl == 1:  # ruft die Funktion registrieren in konto.py auf
@@ -87,6 +89,6 @@ def startmenü(spieler):
 # --------------------------------------------------
 # Programmstart
 # --------------------------------------------------
-
-spieler = daten.laden()  # beim Start alle Spieler aus spieler.txt laden
-startmenü(spieler)       # Programm starten mit den geladenen Spielern
+if __name__ == "__main__":
+    spieler = daten.laden()  # beim Start alle Spieler aus spieler.txt laden
+    startmenü(spieler)       # Programm starten mit den geladenen Spielern
