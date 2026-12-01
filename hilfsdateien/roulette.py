@@ -89,8 +89,10 @@ def wetten_anzeigen(wetten, restguthaben):
 # Eine Runde spielen
 # --------------------------------------------------
 
-def runde(spieler, name):
-    guthaben = spieler[name]["guthaben"]
+def runde(name):
+    spieler = daten.laden()
+    eintrag = spieler[name]
+    guthaben = eintrag["guthaben"]
 
     if guthaben < MINDESTEINSATZ:
         print("Game Over - Guthaben ist zu klein.")
@@ -132,7 +134,7 @@ def runde(spieler, name):
                 auswertung.auswerten(spieler, name, wetten, zahl)
                 daten.speichern(spieler)
 
-                if spieler[name]["guthaben"] < MINDESTEINSATZ:
+                if eintrag["guthaben"] < MINDESTEINSATZ:
                     print("Game Over - dein Guthaben reicht nicht mehr zum Spielen.")
                 runde_laeuft = False
 
