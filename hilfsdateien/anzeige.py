@@ -10,7 +10,7 @@ ROT = "\033[91m"
 GRUEN = "\033[92m"
 GELB = "\033[93m"
 FETT = "\033[1m"
-RESET = "\033[0m"
+RESET = "\033[0m" #schaltet die Farbe wieder aus, also zurück auf die normale Schrift des Terminals
 
 # Hintergrundfarben für die Roulette-Zahlen (weisse Schrift auf farbigem Feld)
 FELD_ROT = "\033[97;41m"
