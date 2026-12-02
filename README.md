@@ -47,10 +47,10 @@ Als Besucher möchte ich beim Start ein Menü sehen, in dem ich mich registriere
 
 **Akzeptanzkriterien**
 
-- Das Startmenü zeigt die Optionen `1) Registrieren`, `2) Login` und `3) Beenden`.
+- Das Startmenü zeigt die Optionen `1 Registrieren`, `2 Login` und `3 Beenden`.
 - Ich wähle eine Option, indem ich die Nummer eingebe.
 - Gegeben das Startmenü wird angezeigt, wenn ich `3` eingebe, dann erscheint `Auf Wiedersehen!` und das Programm wird beendet.
-- Gegeben das Startmenü wird angezeigt, wenn ich `5` oder `abc` eingebe, dann erscheint `Ungültige Eingabe` und das Menü wird nochmals angezeigt.
+- Gegeben das Startmenü wird angezeigt, wenn ich `5` oder `abc` eingebe, dann erscheint `Ungültige Eingabe, bitte 1, 2 oder 3 eingeben.` und das Menü wird nochmals angezeigt.
 
 ### US02: Registrieren
 
@@ -58,7 +58,7 @@ Als Besucher möchte ich mich mit Benutzername und Passwort registrieren, damit 
 
 **Akzeptanzkriterien**
 
-- Der Benutzername darf nicht leer sein.
+- Der Benutzername muss mindestens 2 Zeichen lang sein, sonst erscheint `Benutzername zu kurz`.
 - Der Benutzername darf nur einmal vorkommen. Gross- und Kleinschreibung spielt keine Rolle (`Ruben` und `ruben` gelten als gleicher Name).
 - Gegeben ein Konto `Ruben` existiert, wenn ich mich als `ruben` registriere, dann erscheint `Benutzername existiert bereits`.
 - Das Passwort muss mindestens 6 Zeichen lang sein. Gebe ich `abc12` (5 Zeichen) ein, erscheint `Passwort zu kurz` und ich muss es nochmals eingeben.
@@ -73,7 +73,8 @@ Als Spieler möchte ich mich mit Benutzername und Passwort einloggen, damit ich 
 
 - Mit richtigen Daten komme ich ins Hauptmenü und sehe meinen Namen und mein Guthaben.
 - Beim Benutzernamen ist Gross-/Kleinschreibung egal, beim Passwort nicht.
-- Bei falschem Benutzernamen oder Passwort erscheint `Benutzername oder Passwort falsch`, ich werde nicht eingeloggt und kann es nochmals versuchen.
+- Gibt es den Namen nicht, erscheint `Login fehlgeschlagen, Benutzer nicht vorhanden.` Ist das Passwort falsch, erscheint `Passwort falsch.`
+- Nach einer Fehlermeldung kann ich es nochmals versuchen oder mit 1 abbrechen.
 - Gegeben ich habe beim letzten Mal mit CHF 40 aufgehört, wenn ich mich wieder einlogge, dann habe ich CHF 40 und nicht wieder CHF 100.
 
 ### US04: Hauptmenü
@@ -83,8 +84,8 @@ Als eingeloggter Spieler möchte ich ein Hauptmenü sehen, damit ich weiss, was 
 **Akzeptanzkriterien**
 
 - Das Hauptmenü wird nach dem Login angezeigt.
-- Oben steht mein aktuelles Guthaben, z. B. `Guthaben: CHF 100`.
-- Es gibt die Optionen `1) Roulette spielen`, `2) Statistik anzeigen` und `3) Ausloggen`.
+- Oben steht mein Name und aktuelles Guthaben, z. B. `Guthaben: CHF 100`.
+- Es gibt die Optionen `1 Roulette spielen`, `2 Statistik anzeigen` und `3 Ausloggen`.
 - Bei `3` werde ich ausgeloggt und komme zurück ins Startmenü.
 - Bei einer falschen Eingabe (z. B. `7` oder `abc`) erscheint `Ungültige Eingabe` und das Menü wird nochmals angezeigt.
 - Nach einer Runde Roulette oder nach der Statistik komme ich wieder ins Hauptmenü.
@@ -107,33 +108,37 @@ Als Spieler möchte ich, dass mein Einsatz geprüft wird, damit ich nicht mehr s
 
 **Akzeptanzkriterien**
 
-- Der Einsatz muss eine ganze Zahl sein (z. B. `10`, nicht `7.5`).
+- Der Einsatz muss eine ganze Zahl sein (z. B. `10`, nicht `7.5`)
 - Der Mindesteinsatz ist CHF 5 pro Wette.
 - Alle Einsätze einer Runde zusammen dürfen nicht höher als mein Guthaben sein.
 - Gegeben ich habe CHF 100 und schon CHF 35 gesetzt, wenn ich CHF 70 setze, dann erscheint `Nicht genug Guthaben`. CHF 65 wäre noch erlaubt.
 - Bei `4`, `0`, `-10`, `7.5` oder `abc` erscheint `Ungültiger Einsatz` und ich muss den Einsatz nochmals eingeben.
 
-### US07: Auf eine Zahl setzen
+### US07: Wette wählen
 
 Als Spieler möchte ich auf eine einzelne Zahl setzen, damit ich auf einen hohen Gewinn spielen kann.
 
 **Akzeptanzkriterien**
 
-- Ich kann nur Zahlen von 0 bis 36 wählen.
+- Erlaubt sind die Zahlen 0 bis 36 sowie `rot`, `schwarz`, `gerade` und `ungerade` wählen.
 - Bei `37`, `45`, `-1` oder `abc` erscheint `Ungültige Zahl` und ich muss die Zahl nochmals eingeben.
 - Fällt meine Zahl, bekomme ich das 35-Fache meines Einsatzes plus meinen Einsatz zurück.
 - Gegeben ich setze CHF 10 auf die Zahl 17, wenn die 17 fällt, dann bekomme ich CHF 360 zurück.
+- Wenn ich gewinne, bekomme ich den doppelten Einsatz zurück (CHF 10 Einsatz ergibt CHF 20).
+- Gegeben ich setze auf Rot, Schwarz, Gerade oder Ungerade, wenn die 0 fällt, dann verliere ich den Einsatz.
 
-### US08: Auf Farbe oder Gerade/Ungerade setzen
+### US08: Letzte Gewinnzahlen anzeigen
 
-Als Spieler möchte ich auf Rot/Schwarz oder Gerade/Ungerade setzen, damit ich eine höhere Gewinnchance habe.
+Als Spieler möchte ich vor dem Setzen die letzten fünf Gewinnzahlen sehen, damit ich wie an der Anzeigetafel im Casino weiss, welche Zahlen zuletzt gefallen sind.
 
 **Akzeptanzkriterien**
 
-- Ich kann zwischen `rot`, `schwarz`, `gerade` und `ungerade` wählen.
-- Bei einer anderen Eingabe (z. B. `grün` oder `blau`) erscheint `Ungültige Eingabe`.
-- Wenn ich gewinne, bekomme ich den doppelten Einsatz zurück (CHF 10 Einsatz ergibt CHF 20).
-- Gegeben ich setze auf Rot, Schwarz, Gerade oder Ungerade, wenn die 0 fällt, dann verliere ich den Einsatz.
+- Im Roulette-Bildschirm steht vor der ersten Wette Letzte Zahlen: mit bis zu fünf Zahlen, die neueste zuerst.
+- Jede Zahl wird in ihrer Roulette-Farbe angezeigt (rot, schwarz oder grün).
+- Die Zahlen werden als Liste in der Datei letzte_zahlen.json gespeichert, z. B. [34, 10, 26, 25, 14].
+- Gegeben die Datei enthält [34, 10, 26, 25, 14], wenn die 7 fällt, dann enthält sie danach [7, 34, 10, 26, 25].
+- Die Liste gilt für alle Spieler gemeinsam. Abgebrochene Runden ändern sie nicht.
+- Gegeben letzte_zahlen.json existiert nicht, wenn ich Roulette öffne, dann erscheint Error: 'letzte_zahlen.json' nicht gefunden, das Programm stürzt nicht ab und die Datei   wird bei der nächsten Drehung neu erstellt.
 
 ### US09: Roulette drehen und Ergebnis sehen
 
@@ -142,9 +147,10 @@ Als Spieler möchte ich das Roulette drehen und sehen, welche Zahl gefallen ist,
 **Akzeptanzkriterien**
 
 - Die Zahl ist zufällig zwischen 0 und 36.
-- Die Zahl wird mit der Farbe angezeigt, z. B. `14 (Rot)` oder `0 (Grün)`.
+- Vor dem Ergebnis rollt die Kugel kurz über zufällige Zahlen und wird dabei langsamer.
+- Die Zahl wird mit ihrer Farbe angezeigt, z. B. `14 (Rot)` oder `0 (Grün)`.
 - Für jede Wette steht, ob sie gewonnen oder verloren hat.
-- Danach wird das neue Guthaben angezeigt.
+- Danach wird das neue Guthaben angezeigt und gespeichert.
 
 | Gegeben diese Wetten (Guthaben CHF 100) | Gefallene Zahl | Ergebnis pro Wette | Neues Guthaben |
 |---|---|---|---|
@@ -158,12 +164,11 @@ Als Spieler möchte ich meine Statistik sehen, damit ich weiss, wie oft ich gewo
 
 **Akzeptanzkriterien**
 
-- Angezeigt werden die Anzahl Spiele, Gewinne und Verluste.
-- Eine Drehung zählt als ein Spiel, auch wenn ich mehrere Wetten gesetzt habe.
+- Angezeigt werden die Namen, Guthaben, Anzahl Spiele, Gewinne und Verluste.
+- Eine Drehung zählt als ein Spiel, auch wenn ich mehrere Wetten gesetzt habe. Abgebrochene Runden zählen nicht.
 - Ein Spiel zählt als Gewinn, wenn ich mehr zurückbekomme, als ich gesetzt habe. Sonst ist es ein Verlust.
+- Gegeben ich setze CHF 10 auf Rot und CHF 10 auf Schwarz, wenn eine rote Zahl fällt, dann bekomme ich CHF 20 zurück und das Spiel zählt als Verlust.
 - Bei einem neuen Konto steht alles auf 0.
-- Abgebrochene Runden zählen nicht.
-- Die Statistik bleibt auch nach dem Ausloggen gespeichert.
 
 ### US11: Game Over
 
@@ -171,9 +176,8 @@ Als Spieler möchte ich eine «Game Over»-Meldung bekommen, wenn mein Guthaben 
 
 **Akzeptanzkriterien**
 
-- Gegeben mein Guthaben ist kleiner als CHF 5 (Mindesteinsatz), dann erscheint die Meldung `Game Over`.
+- Gegeben mein Guthaben ist kleiner als CHF 5 (Mindesteinsatz), dann erscheint die Meldung `Game Over - dein Guthaben reicht nicht mehr zum Spielen.`.
 - Mit genau CHF 5 kann ich noch spielen.
-- Wenn ich im Hauptmenü Roulette wähle, erscheint wieder `Game Over` und ich kann nicht wetten.
 - Statistik anzeigen und Ausloggen funktionieren weiterhin.
 - Ich bekomme kein neues Startguthaben.
 
@@ -183,12 +187,23 @@ Als Spieler möchte ich, dass meine Daten in einer Datei gespeichert werden, dam
 
 **Akzeptanzkriterien**
 
-- Alle Spieler werden in der Datei `spieler.txt` gespeichert.
-- Pro Spieler gibt es eine Zeile im Format `Benutzername;Passwort;Guthaben;Spiele;Gewinne;Verluste`, z. B. `Ruben;geheim1;100;0;0;0`.
-- Die Datei wird beim Start des Programms gelesen.
-- Nach der Registrierung und nach jeder Runde wird die Datei gespeichert.
+- Alle Spieler stehen in `spieler.txt` eine Zeile pro Spieler im Format `Benutzername;Passwort;Guthaben;Spiele;Gewinne;Verluste`, z. B. `Ruben;geheim1;100;0;0;0`.
+- Nach der Registrierung und nach jeder Drehung wird die Datei gespeichert.
 - Gegeben `spieler.txt` existiert nicht, wenn das Programm startet, dann wird sie neu erstellt und das Programm stürzt nicht ab.
 - Gegeben `spieler.txt` enthält die Zeile `Gian;pw1234;abc;0;0;0`, wenn die Datei geladen wird, dann wird diese Zeile übersprungen und alle anderen Spieler werden trotzdem geladen.
+
+### US13: Farbige und übersichtliche Darstellung
+
+Als Spieler möchte ich eine farbige und übersichtliche Anzeige, damit ich Meldungen, Roulette-Zahlen und mein Guthaben auf einen Blick erkenne und im Terminal den Überblick behalte.
+
+**Akzeptanzkriterien**
+
+- Vor jedem Menü und vor jedem Ergebnis wird der Bildschirm geleert.
+- Jeder Bildschirm beginnt mit einem gelben, fetten Titel zwischen zwei Linien, z. B. HAUPTMENÜ.
+- Fehlermeldungen sind rot (z. B. Passwort zu kurz), Erfolgsmeldungen grün (z. B. Benutzer erstellt.).
+- Das Guthaben ist ab CHF 100 grün und darunter rot (CHF 100 grün, CHF 95 rot).
+- Roulette-Zahlen erscheinen wie auf dem Tisch: weisse Schrift auf rotem, schwarzem oder grünem Feld. Beim Ergebnis sind gewonnene Wetten grün und verlorene rot.
+- Nach der Statistik und nach Game Over erscheint Drücke Enter, um weiterzufahren und das Programm wartet, bis ich Enter drücke.
 
 ### Use Cases
 
