@@ -62,6 +62,7 @@ def registrieren():
 
     daten.speichern(spieler)  # Spieler in die Datei speichern
 
+    anzeige.bildschirm_leeren()
     anzeige.linie()
     anzeige.erfolg("Benutzer erstellt.")
     print("Startguthaben: CHF 100")

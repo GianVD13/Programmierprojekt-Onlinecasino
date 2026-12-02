@@ -6,4 +6,5 @@ Test12345;Test12345;50;1;0;1
 Gian;Gian1234;100;0;0;0
 Hans;Muster$.s;100;0;0;0
 gian13;Hilferuben;180;3;1;2
-Casino;Hallo123;495;10;7;3
+Casino;Hallo123;1060;27;15;12
+TestTest;TestTest;100;0;0;0

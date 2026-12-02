@@ -5,7 +5,7 @@
 
 DATEI = "hilfsdateien/spieler.txt"  # Pfad zur Datei, nur hier festgelegt (Programm aus dem Hauptordner starten)
 ZAHLEN_DATEI = "hilfsdateien/letzte_zahlen.json" # Pfad zur json Datei
-
+import json 
 
 # --------------------------------------------------
 # Eine Zeile umwandeln
@@ -87,7 +87,19 @@ def speichern(spieler):  # schreibt alle Spieler in die Datei
 # Laden und Speichern json
 # --------------------------------------------------
 
+def letzte_zahlen_laden():
+    try:
+        with open(ZAHLEN_DATEI, "r", encoding="utf-8") as datei:
+            return json.load(datei) # macht aus [17, 5, 32] eine Python-Liste
+    except FileNotFoundError:
+        print("Error: 'letzte_zahlen.json' nicht gefunden") #Fehlermeldung wenn Datei nicht vorhanden ist
+        return [] #leer Liste zurück
+
+
 def zahl_speichern(zahl):
+    zahlen = letzte_zahlen_laden() # alte Liste holen
+    zahlen.insert(0, zahl) # neue Zahl zur Liste hinzufügen, an erster Stelle
+    zahlen = zahlen[:5] # Liste auf 5 begrenzen
     with open(ZAHLEN_DATEI, "w", encoding="utf-8") as datei:
-        datei.write(str(zahl))
+        json.dump(zahlen, datei) #Neue Liste in die Datei schreiben
 

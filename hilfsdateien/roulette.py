@@ -35,6 +35,7 @@ def ist_gueltige_wette(eingabe):  # prüft, ob die Eingabe eine erlaubte Wette i
 # Einlesen im Loop: schaut, ob die Wette richtig eingegeben wird.
 # Mit .strip() und .lower() werden Falscheingaben korrigiert.
 def wette_einlesen():
+    print()
     text = "Worauf setzt du? (0-36, rot, schwarz, gerade, ungerade): "
     eingabe = input(text).strip().lower()
 
@@ -85,6 +86,16 @@ def wetten_anzeigen(wetten, restguthaben):
     print(f"Restguthaben: CHF {restguthaben}")
     anzeige.linie()
 
+# --------------------------------------------------
+# Letzte 5 Zahlen anzeigen
+# --------------------------------------------------
+
+def letzte_zahlen_anzeigen():
+    zahlen = daten.letzte_zahlen_laden()
+    text = "Letzte Zahlen: "
+    for zahl in zahlen:
+        text = text + anzeige.zahl_feld(zahl, auswertung.farbe(zahl))
+    print(text)
 
 # --------------------------------------------------
 # Eine Runde spielen
@@ -97,6 +108,7 @@ def runde(name):
 
     anzeige.titel("ROULETTE")
     print(f"Guthaben: {anzeige.guthaben_farbig(guthaben)}")
+    letzte_zahlen_anzeigen()
     anzeige.linie()
 
     if guthaben < MINDESTEINSATZ:
