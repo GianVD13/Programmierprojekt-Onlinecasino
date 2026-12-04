@@ -20,22 +20,51 @@ ERLAUBTE_WOERTER = ["rot", "schwarz", "gerade", "ungerade"]
 # Wette einlesen
 # --------------------------------------------------
 
-def ist_gueltige_wette(eingabe):  # prüft, ob die Eingabe eine erlaubte Wette ist
-    if eingabe in ERLAUBTE_WOERTER:
-        return True
-
-    try:
-        zahl = int(eingabe)
-    except ValueError:
-        return False
-    else:
-        return 0 <= zahl <= 36
-
+#menu für Zahl einlesen und Farben Einlesen für einfachere Eingabe tiefere Fehlerquote
+def zahl_einlesen()
+    while True:
+        try:
+            zahl = int(input("Auf welche Zahl setzt du? (0-36)"))
+        except ValueError:
+            anzeige.fehler("Bitte eine Zahl eingeben.")
+            continue
+        if 0 <= zahl <= 36:
+            return zahl
+        anzeige.fehler("Die Zahl muss zwischen 0 und 36 liegen.")
 
 # Einlesen im Loop: schaut, ob die Wette richtig eingegeben wird.
 # Mit .strip() und .lower() werden Falscheingaben korrigiert.
 def wette_einlesen():
     print()
+    print("Worauf setzt du?")
+    print("1 Zahl")
+    print("2 Rot")
+    print("3 Schwarz")
+    print("4 Gerade")
+    print("5 Ungerade")
+    anzeige.linie()
+
+    while True:
+        try:
+            auswahl =int(input("Auswahl (1-5)"))
+        except ValueError:
+            anzeige.fehler("Ungültige Eingabe, bitte 1-5 eingeben.")
+            continue
+
+        if auswahl == 1:
+            return zahl_einlesen()
+        elif auswahl == 2:
+            return "rot"
+        elif auswahl == 3:
+            return "schwarz"
+        elif auswahl == 4:
+            return "gerade"
+        elif auswahl == 5:
+            return "ungerade"
+        else:
+            anzeige.fehler("Ungültige Eingabe, bitte 1-5 eingeben.")
+
+
     text = "Worauf setzt du? (0-36, rot, schwarz, gerade, ungerade): "
     eingabe = input(text).strip().lower()
 
