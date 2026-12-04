@@ -1,8 +1,8 @@
 Test;Test123456;100;5;30;10
-Ruben;Ruben1234;100;8;2;6
+Ruben;Ruben1234;60;9;2;7
 Jonas;Jonas1234;0;4;1;3
 Noah;123456;0;4;1;3
 Test12345;Test12345;50;1;0;1
 Gian;Gian1234;100;0;0;0
 Hans;Muster$.s;100;0;0;0
-gian13;Hilferuben;140;4;1;3
+gian13;Hilferuben;180;3;1;2

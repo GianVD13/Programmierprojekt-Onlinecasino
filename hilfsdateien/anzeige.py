@@ -10,7 +10,7 @@ ROT = "\033[91m"
 GRUEN = "\033[92m"
 GELB = "\033[93m"
 FETT = "\033[1m"
-RESET = "\033[0m"
+RESET = "\033[0m" #schaltet die Farbe wieder aus, also zurück auf die normale Schrift des Terminals
 
 # Hintergrundfarben für die Roulette-Zahlen (weisse Schrift auf farbigem Feld)
 FELD_ROT = "\033[97;41m"
@@ -79,4 +79,4 @@ def kugel_rollt():  # kurze Animation, bevor das Ergebnis kommt
         zufall = random.randint(0, 36)
         print(f"\rDie Kugel rollt ... {zufall:2}", end="")  # \r = an den Zeilenanfang zurück
         time.sleep(0.1 + i * 0.02)  # wird immer etwas langsamer, wie eine echte Kugel
-    print()  # Zeilenumbruch nach der Animation
+    print("\r" + " " * 40 + "\r", end="")  # Animationszeile mit 40 Leerzeichen überschreiben

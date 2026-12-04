@@ -35,6 +35,7 @@ def ist_gueltige_wette(eingabe):  # prüft, ob die Eingabe eine erlaubte Wette i
 # Einlesen im Loop: schaut, ob die Wette richtig eingegeben wird.
 # Mit .strip() und .lower() werden Falscheingaben korrigiert.
 def wette_einlesen():
+    print()
     text = "Worauf setzt du? (0-36, rot, schwarz, gerade, ungerade): "
     eingabe = input(text).strip().lower()
 
@@ -85,6 +86,16 @@ def wetten_anzeigen(wetten, restguthaben):
     print(f"Restguthaben: CHF {restguthaben}")
     anzeige.linie()
 
+# --------------------------------------------------
+# Letzte 5 Zahlen anzeigen
+# --------------------------------------------------
+
+def letzte_zahlen_anzeigen():
+    zahlen = daten.letzte_zahlen_laden()
+    text = "Letzte Zahlen: "
+    for zahl in zahlen:
+        text = text + anzeige.zahl_feld(zahl, auswertung.farbe(zahl))
+    print(text)
 
 # --------------------------------------------------
 # Eine Runde spielen
@@ -97,6 +108,7 @@ def runde(name):
 
     anzeige.titel("ROULETTE")
     print(f"Guthaben: {anzeige.guthaben_farbig(guthaben)}")
+    letzte_zahlen_anzeigen()
     anzeige.linie()
 
     if guthaben < MINDESTEINSATZ:
@@ -123,35 +135,29 @@ def runde(name):
             wetten_anzeigen(wetten, restguthaben)
             neue_wette = False
 
-        print("1  Mehr einsetzen")
-        print("2  Drehen")
-        print("3  Abbrechen")
+        wahl = input("mehr einsetzen (1) / drehen (2) / abbrechen? (3) ")
 
-        try:  # versuchen, die Eingabe in eine Zahl umzuwandeln
-            wahl = int(input("Auswahl (1, 2, 3): "))
-        except ValueError:  # z.B. "abc" oder nur Enter
-            anzeige.fehler("Ungültige Eingabe, bitte 1, 2 oder 3 eingeben.")
-            continue  # Menü nochmals anzeigen
-
-        if wahl == 1:
+        if wahl == "1":
             if restguthaben < MINDESTEINSATZ:
                 anzeige.fehler("Dein Guthaben reicht für keine weitere Wette.")
             else:
                 neue_wette = True
 
-        elif wahl == 2:
+        elif wahl == "2":
             if len(wetten) == 0:
                 anzeige.fehler("Keine Wette gesetzt.")
             else:
                 zahl = auswertung.drehen()
+                daten.zahl_speichern(zahl)
                 auswertung.auswerten(spieler, name, wetten, zahl)
                 daten.speichern(spieler)
+            
 
                 if eintrag["guthaben"] < MINDESTEINSATZ:
                     anzeige.fehler("Game Over - dein Guthaben reicht nicht mehr zum Spielen.")
                 runde_laeuft = False
 
-        elif wahl == 3:
+        elif wahl == "3":
             print("Wetten gelöscht.")
             runde_laeuft = False
 
