@@ -21,7 +21,7 @@ ERLAUBTE_WOERTER = ["rot", "schwarz", "gerade", "ungerade"]
 # --------------------------------------------------
 
 #menu für Zahl einlesen und Farben Einlesen für einfachere Eingabe tiefere Fehlerquote
-def zahl_einlesen()
+def zahl_einlesen():
     while True:
         try:
             zahl = int(input("Auf welche Zahl setzt du? (0-36)"))
