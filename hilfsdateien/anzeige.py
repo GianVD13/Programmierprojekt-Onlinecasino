@@ -4,6 +4,7 @@
 import os      # für Bildschirm leeren
 import random  # für die Animation der rollenden Kugel
 import time    # für kurze Pausen in der Animation
+from hilfsdateien import konstanten # für die Farbnamen
 
 # ANSI-Farbcodes: spezielle Zeichenfolgen, die das Terminal als Farbe versteht
 ROT = "\033[91m"
@@ -65,9 +66,9 @@ def guthaben_farbig(betrag):  # grün ab 100 CHF, sonst rot
 # Roulette-Darstellung
 
 def zahl_feld(zahl, farbname):  # Zahl wie auf dem Roulette-Tisch, z.B. eine rote 14
-    if farbname == "Rot":
+    if farbname == konstanten.FARBE_ROT:
         feld = FELD_ROT
-    elif farbname == "Schwarz":
+    elif farbname == konstanten.FARBE_SCHWARZ:
         feld = FELD_SCHWARZ
     else:  # Grün (die 0)
         feld = FELD_GRUEN

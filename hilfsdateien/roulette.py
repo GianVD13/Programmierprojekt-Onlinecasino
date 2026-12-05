@@ -6,6 +6,7 @@
 from hilfsdateien import auswertung
 from hilfsdateien import daten
 from hilfsdateien import anzeige  # für Titel, Linien und farbige Meldungen
+from hilfsdateien import konstanten 
 
 
 # --------------------------------------------------
@@ -13,8 +14,6 @@ from hilfsdateien import anzeige  # für Titel, Linien und farbige Meldungen
 # --------------------------------------------------
 
 MINDESTEINSATZ = 5
-ERLAUBTE_WOERTER = ["rot", "schwarz", "gerade", "ungerade"]
-
 
 # --------------------------------------------------
 # Wette einlesen
@@ -54,28 +53,15 @@ def wette_einlesen():
         if auswahl == 1:
             return zahl_einlesen()
         elif auswahl == 2:
-            return "rot"
+            return konstanten.FARBE_ROT
         elif auswahl == 3:
-            return "schwarz"
+            return konstanten.FARBE_SCHWARZ
         elif auswahl == 4:
-            return "gerade"
+            return konstanten.WETTE_GERADE
         elif auswahl == 5:
-            return "ungerade"
+            return konstanten.WETTE_UNGERADE
         else:
             anzeige.fehler("Ungültige Eingabe, bitte 1-5 eingeben.")
-
-
-    text = "Worauf setzt du? (0-36, rot, schwarz, gerade, ungerade): "
-    eingabe = input(text).strip().lower()
-
-    while not ist_gueltige_wette(eingabe):
-        anzeige.fehler("Ungültige Wette.")
-        eingabe = input(text).strip().lower()
-
-    if eingabe in ERLAUBTE_WOERTER:
-        return eingabe
-    return int(eingabe)
-
 
 # --------------------------------------------------
 # Einsatz einlesen

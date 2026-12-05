@@ -5,6 +5,7 @@
 
 import random  # Modul für Zufallszahlen
 from hilfsdateien import anzeige  # für Farben und Animation
+from hilfsdateien import konstanten # für konstante Variablen 
 
 
 # --------------------------------------------------
@@ -26,11 +27,11 @@ def drehen():  # dreht das Roulette (US09)
 
 def farbe(zahl):  # gibt die Farbe einer Zahl zurück (US09)
     if zahl == 0:  # die 0 ist grün
-        return "Grün"
+        return konstanten.FARBE_GRUEN
     elif zahl in ROTE_ZAHLEN:  # steht die Zahl in der Liste der roten Zahlen?
-        return "Rot"
+        return konstanten.FARBE_ROT
     else:  # alle anderen Zahlen sind schwarz
-        return "Schwarz"
+        return konstanten.FARBE_SCHWARZ
 
 
 # --------------------------------------------------
@@ -41,23 +42,22 @@ def auszahlung(wette, zahl):  # berechnet, wie viel eine Wette zurückgibt (US07
     auf = wette["auf"]  # worauf gesetzt wurde, z.B. 17 oder "rot"
     einsatz = wette["einsatz"]  # wie viel gesetzt wurde, z.B. 10
 
-    if auf == zahl:  # Wette auf eine Zahl und genau diese Zahl ist gefallen
-        return einsatz * 36  # 35-facher Gewinn + Einsatz zurück (CHF 10 -> CHF 360)
+    if isinstance(auf, int):  # Wette auf eine Zahl: 35:1 + Einsatz (CHF 10 -> CHF 360)
+        return einsatz * 36 if auf == zahl else 0
 
-    if zahl == 0:  # bei 0 verlieren rot, schwarz, gerade und ungerade
+    if zahl == 0:  # bei 0 verlieren alle einfachen Chancen
         return 0
 
-    if auf == "rot" and farbe(zahl) == "Rot":  # auf Rot gesetzt und Rot gefallen
-        return einsatz * 2  # doppelter Einsatz zurück (CHF 10 -> CHF 20)
-    if auf == "schwarz" and farbe(zahl) == "Schwarz":  # auf Schwarz gesetzt und Schwarz gefallen
-        return einsatz * 2
-    if auf == "gerade" and zahl % 2 == 0:  # % 2 == 0 heisst: Zahl ist gerade
-        return einsatz * 2
-    if auf == "ungerade" and zahl % 2 == 1:  # % 2 == 1 heisst: Zahl ist ungerade
-        return einsatz * 2
+    if auf in (konstanten.FARBE_ROT, konstanten.FARBE_SCHWARZ):
+        gewonnen = farbe(zahl) == auf
+    elif auf == konstanten.WETTE_GERADE:
+        gewonnen = zahl % 2 == 0
+    elif auf == konstanten.WETTE_UNGERADE:
+        gewonnen = zahl % 2 == 1
+    else:
+        raise ValueError(f"Unbekannte Wette: {auf!r}")
 
-    return 0  # in allen anderen Fällen ist die Wette verloren
-
+    return einsatz * 2 if gewonnen else 0  # einfache Chance: 1:1 (CHF 10 -> CHF 20)
 
 # --------------------------------------------------
 # Ganze Runde auswerten
@@ -67,7 +67,7 @@ def auswerten(spieler, name, wetten, zahl):  # wertet eine ganze Runde aus (US09
     anzeige.bildschirm_leeren()
     anzeige.titel("ERGEBNIS")
     anzeige.kugel_rollt()
-    print(f"Die Kugel fällt auf: {anzeige.zahl_feld(zahl, farbe(zahl))} ({farbe(zahl)})")
+    print(f"Die Kugel fällt auf: {anzeige.zahl_feld(zahl, farbe(zahl))} ({farbe(zahl).capitalize})")
     anzeige.linie()
 
     gesetzt = 0  # Summe aller Einsätze dieser Runde

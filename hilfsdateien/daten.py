@@ -2,7 +2,7 @@
 # daten.py
 # Spieler aus spieler.txt laden und wieder speichern
 # ==================================================
-
+from hilfsdateien import anzeige  # für Fehlermeldungen
 DATEI = "hilfsdateien/spieler.txt"  # Pfad zur Datei, nur hier festgelegt (Programm aus dem Hauptordner starten)
 ZAHLEN_DATEI = "hilfsdateien/letzte_zahlen.json" # Pfad zur json Datei
 import json 
@@ -71,16 +71,18 @@ def laden():  # liest alle Spieler aus der Datei
                 spieler[schluessel] = eintrag  # Spieler ins Dictionary legen
 
     except FileNotFoundError:  # Datei existiert noch nicht (z.B. erster Start)
-        with open(DATEI, "w", encoding="utf-8") as datei:  # "w" erstellt eine neue leere Datei
-            pass  # nichts hineinschreiben
-
+            pass  #Wird automatisch erstellt. 
     return spieler  # alle gültigen Spieler zurückgeben (oder leeres Dictionary)
 
 
 def speichern(spieler):  # schreibt alle Spieler in die Datei
-    with open(DATEI, "w", encoding="utf-8") as datei:  # "w" überschreibt die ganze Datei
-        for eintrag in spieler.values():  # jeden Spieler durchgehen (nur die Werte)
-            datei.write(zeile_erstellen(eintrag))  # Spieler als Zeile in die Datei schreiben
+    try:
+        with open(DATEI, "w", encoding="utf-8") as datei:  # "w" überschreibt die ganze Datei
+            for eintrag in spieler.values():  # jeden Spieler durchgehen (nur die Werte)
+                datei.write(zeile_erstellen(eintrag))  # Spieler als Zeile in die Datei schreiben
+    except  OSError:
+        anzeige.fehler("Spielstand konnte nicht gespeichert werden")
+        
 
 
 # --------------------------------------------------
@@ -91,15 +93,16 @@ def letzte_zahlen_laden():
     try:
         with open(ZAHLEN_DATEI, "r", encoding="utf-8") as datei:
             return json.load(datei) # macht aus [17, 5, 32] eine Python-Liste
-    except FileNotFoundError:
-        print("Error: 'letzte_zahlen.json' nicht gefunden") #Fehlermeldung wenn Datei nicht vorhanden ist
+    except FileNotFoundError: #Noch keine Runde gespielt. 
         return [] #leer Liste zurück
 
 
 def zahl_speichern(zahl):
-    zahlen = letzte_zahlen_laden() # alte Liste holen
-    zahlen.insert(0, zahl) # neue Zahl zur Liste hinzufügen, an erster Stelle
-    zahlen = zahlen[:5] # Liste auf 5 begrenzen
-    with open(ZAHLEN_DATEI, "w", encoding="utf-8") as datei:
-        json.dump(zahlen, datei) #Neue Liste in die Datei schreiben
-
+    try:
+        zahlen = letzte_zahlen_laden() # alte Liste holen
+        zahlen.insert(0, zahl) # neue Zahl zur Liste hinzufügen, an erster Stelle
+        zahlen = zahlen[:5] # Liste auf 5 begrenzen
+        with open(ZAHLEN_DATEI, "w", encoding="utf-8") as datei:
+            json.dump(zahlen, datei) #Neue Liste in die Datei schreiben
+    except OSError:
+        anzeige.fehler("Letzte Zahl konnte nicht gespeichert werden")
