@@ -32,7 +32,6 @@ def zahl_einlesen():
         anzeige.fehler("Die Zahl muss zwischen 0 und 36 liegen.")
 
 # Einlesen im Loop: schaut, ob die Wette richtig eingegeben wird.
-# Mit .strip() und .lower() werden Falscheingaben korrigiert.
 def wette_einlesen():
     print()
     print("Worauf setzt du?")

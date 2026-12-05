@@ -67,7 +67,7 @@ def auswerten(spieler, name, wetten, zahl):  # wertet eine ganze Runde aus (US09
     anzeige.bildschirm_leeren()
     anzeige.titel("ERGEBNIS")
     anzeige.kugel_rollt()
-    print(f"Die Kugel fällt auf: {anzeige.zahl_feld(zahl, farbe(zahl))} ({farbe(zahl).capitalize})")
+    print(f"Die Kugel fällt auf: {anzeige.zahl_feld(zahl, farbe(zahl))} ({farbe(zahl).capitalize()})")
     anzeige.linie()
 
     gesetzt = 0  # Summe aller Einsätze dieser Runde
