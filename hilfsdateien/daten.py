@@ -12,6 +12,14 @@ import json
 # --------------------------------------------------
 
 def zeile_verarbeiten(zeile):  # macht aus einer Textzeile ein Spieler-Dictionary
+    """Macht aus einer Zeile der Spielerdaten ein Spieler Dictionary
+    Zeile muss so aussehen: "Ruben;geheim1;100;0;0;0"
+    (Name;Passwort;Guthaben;Spiele;Gewinne;Verluste)
+    Parameter:
+        zeile (str): eine Zeile aus spieler.txt
+    Rückgabe:
+        dict: der Spieler, z.B. {"name": "Ruben", "passwort": "geheim1","guthaben": 100, "spiele": 0, "gewinne": 0, "verluste": 0} 
+        None: wenn die Zeile leer oder fehlerhaft ist"""
     zeile = zeile.strip()  # entfernt Zeilenumbruch \n und Leerzeichen am Rand
     if zeile == "":  # ist die Zeile leer?
         return None  # dann kein Spieler: None zurückgeben
@@ -45,6 +53,12 @@ def zeile_verarbeiten(zeile):  # macht aus einer Textzeile ein Spieler-Dictionar
 
 
 def zeile_erstellen(eintrag):  # macht aus einem Spieler-Dictionary eine Textzeile
+    """Macht aus einem Spieler Dict eine Zeile für die txt-file
+    Gegenteil von zeile_verarbeiten()
+    Parameter:
+        eintrag (dict): ein Spieler mit name, passwort, guthaben, spiele, gewinne und verluste
+    Rückgabe:
+        str: fertige Zeile"""
     zeile = (f"{eintrag['name']};{eintrag['passwort']};{eintrag['guthaben']};"  # Werte mit ; verbinden
              f"{eintrag['spiele']};{eintrag['gewinne']};{eintrag['verluste']}\n")  # \n = neue Zeile am Ende
     return zeile  # z.B. "Ruben;geheim1;100;0;0;0\n"
@@ -55,6 +69,11 @@ def zeile_erstellen(eintrag):  # macht aus einem Spieler-Dictionary eine Textzei
 # --------------------------------------------------
 
 def laden():  # liest alle Spieler aus der Datei
+    """Liste alle Spieler aus spieler.txt
+    Fehlerhafte Zeilen werden übersprungen. Kommt ein Name doppelt vor, zählt nur die erste Zeile. Gibt es die Datei noch nicht, kommt ein leeres Dictionary zurück.
+    Parameter: - 
+    Rückgabe:
+        dict: alle Spieler. Schlüssel = Name in Kleinbuchstaben. Wert = Spieler-Dictionary Bsp.  {"ruben": {"name": "Ruben", "guthaben": 100, ...}} """
     spieler = {}  # leeres Dictionary, Schlüssel = Name in Kleinbuchstaben
 
     try:  # versuchen, die Datei zu öffnen
@@ -76,6 +95,11 @@ def laden():  # liest alle Spieler aus der Datei
 
 
 def speichern(spieler):  # schreibt alle Spieler in die Datei
+    """Schreibt alle Spieler in spieler.txt
+    Ganze Datei wird überschrieben. Klappt nicht, dann Fehlermeldung
+    Parameter:
+        spieler (dict): alle Spieler (von laden() geliefert
+    Rückgabe: -)"""
     try:
         with open(DATEI, "w", encoding="utf-8") as datei:  # "w" überschreibt die ganze Datei
             for eintrag in spieler.values():  # jeden Spieler durchgehen (nur die Werte)
@@ -90,6 +114,9 @@ def speichern(spieler):  # schreibt alle Spieler in die Datei
 # --------------------------------------------------
 
 def letzte_zahlen_laden():
+    """Liest die letzten Gewinnzahlen aus json aus. Falls keine vorhanden, eine leer Liste
+    Parameter: -
+    Rückgabe: list: die letzten Zahlen, neueste zuerst. """
     try:
         with open(ZAHLEN_DATEI, "r", encoding="utf-8") as datei:
             return json.load(datei) # macht aus [17, 5, 32] eine Python-Liste
@@ -98,6 +125,10 @@ def letzte_zahlen_laden():
 
 
 def zahl_speichern(zahl):
+    """Speichert eine Gewinnzahl in das json File ab. Neueste Zahl zuerst. Immer nur die letzten 5
+    Parameter:
+        zahl (int): die gefallene Gewinnerzahl 0 - 36
+    Rückgabe: - """
     try:
         zahlen = letzte_zahlen_laden() # alte Liste holen
         zahlen.insert(0, zahl) # neue Zahl zur Liste hinzufügen, an erster Stelle
