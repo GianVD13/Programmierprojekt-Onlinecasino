@@ -60,10 +60,11 @@ Als Besucher möchte ich mich mit Benutzername und Passwort registrieren, damit 
 
 - Der Benutzername muss mindestens 2 Zeichen lang sein, sonst erscheint `Benutzername zu kurz`.
 - Der Benutzername darf nur einmal vorkommen. Gross- und Kleinschreibung spielt keine Rolle (`Ruben` und `ruben` gelten als gleicher Name).
-- Gegeben ein Konto `Ruben` existiert, wenn ich mich als `ruben` registriere, dann erscheint `Benutzername existiert bereits`.
+- Gegeben ein Konto `Ruben` existiert, wenn ich mich als `ruben` registriere, dann erscheint `Benutzername bereits vorhanden`.
 - Das Passwort muss mindestens 6 Zeichen lang sein. Gebe ich `abc12` (5 Zeichen) ein, erscheint `Passwort zu kurz` und ich muss es nochmals eingeben.
 - Jedes neue Konto bekommt genau CHF 100 Startguthaben.
-- Wenn alles stimmt, erscheint `Konto erstellt` und ich komme zurück ins Startmenü.
+- Wenn alles stimmt, erscheint `Benutzer erstellt.` und nach Enter komme ich zurück ins Startmenü.
+- Gebe ich beim Benutzernamen oder beim Passwort `1` ein, erscheint `Registrierung abgebrochen` und ich komme zurück ins Startmenü.
 
 ### US03: Login
 
@@ -85,9 +86,9 @@ Als eingeloggter Spieler möchte ich ein Hauptmenü sehen, damit ich weiss, was 
 
 - Das Hauptmenü wird nach dem Login angezeigt.
 - Oben steht mein Name und aktuelles Guthaben, z. B. `Guthaben: CHF 100`.
-- Es gibt die Optionen `1 Roulette spielen`, `2 Statistik anzeigen` und `3 Ausloggen`.
-- Bei `3` werde ich ausgeloggt und komme zurück ins Startmenü.
-- Bei einer falschen Eingabe (z. B. `7` oder `abc`) erscheint `Ungültige Eingabe` und das Menü wird nochmals angezeigt.
+- Es gibt die Optionen `1 Roulette`, `2 Statistik` und `3 Ausloggen`.
+- Bei `3` werde ich ausgeloggt, komme zurück ins Startmenü und sehe `Sie wurden ausgeloggt.`
+- Bei einer falschen Eingabe (z. B. `7` oder `abc`) erscheint `Ungültige Eingabe, bitte 1, 2 oder 3 eingeben.` und das Menü wird nochmals angezeigt.
 - Nach einer Runde Roulette oder nach der Statistik komme ich wieder ins Hauptmenü.
 
 ### US05: Mehrere Wetten pro Runde
@@ -98,9 +99,10 @@ Als Spieler möchte ich in einer Runde mehrere Wetten setzen können, damit ich 
 
 - Ich kann in einer Runde so viele Wetten setzen, wie ich will, z. B. CHF 10 auf die Zahl 6 und CHF 25 auf Rot.
 - Nach jeder Wette sehe ich alle meine Wetten dieser Runde und wie viel Guthaben ich noch zur Verfügung habe.
-- Ich kann wählen: weitere Wette setzen, drehen oder abbrechen.
-- Wenn ich drehen will, ohne eine Wette gesetzt zu haben, erscheint `Keine Wette gesetzt`.
-- Wenn ich abbreche, werden alle Wetten dieser Runde gelöscht und mein Guthaben bleibt gleich.
+- Danach wähle ich: `mehr einsetzen (1)`, `drehen (2)` oder `abbrechen (3)`. Bei einer anderen Eingabe erscheint `Ungültige Eingabe, bitte 1, 2 oder 3 eingeben.`
+- Gegeben mein Restguthaben ist kleiner als CHF 5, wenn ich `1` wähle, dann erscheint `Dein Guthaben reicht für keine weitere Wette.`
+- Wenn ich abbreche, erscheint `Wetten gelöscht.`, alle Wetten dieser Runde werden gelöscht und mein Guthaben bleibt gleich.
+- Nach dem Drehen oder Abbrechen erscheint `Weiterspielen? (j/n)`. Mit `j` beginnt eine neue Runde, mit jeder anderen Eingabe komme ich zurück ins Hauptmenü.
 
 ### US06: Einsatz eingeben
 
@@ -111,20 +113,21 @@ Als Spieler möchte ich, dass mein Einsatz geprüft wird, damit ich nicht mehr s
 - Der Einsatz muss eine ganze Zahl sein (z. B. `10`, nicht `7.5`)
 - Der Mindesteinsatz ist CHF 5 pro Wette.
 - Alle Einsätze einer Runde zusammen dürfen nicht höher als mein Guthaben sein.
-- Gegeben ich habe CHF 100 und schon CHF 35 gesetzt, wenn ich CHF 70 setze, dann erscheint `Nicht genug Guthaben`. CHF 65 wäre noch erlaubt.
-- Bei `4`, `0`, `-10`, `7.5` oder `abc` erscheint `Ungültiger Einsatz` und ich muss den Einsatz nochmals eingeben.
+- Bei der Eingabe steht, wie viel ich setzen darf. Gegeben ich habe CHF 100 und schon CHF 35 gesetzt, dann steht `Einsatz (CHF 5 bis 65):`. Setze ich CHF 70, erscheint `Ungültiger Einsatz.` CHF 65 wäre noch erlaubt.
+- Bei `4`, `0`, `-10`, `7.5` oder `abc` erscheint `Ungültiger Einsatz.` und ich muss den Einsatz nochmals eingeben.
 
 ### US07: Wette wählen
 
-Als Spieler möchte ich auf eine einzelne Zahl setzen, damit ich auf einen hohen Gewinn spielen kann.
+Als Spieler möchte ich auf eine einzelne Zahl, auf Rot oder Schwarz oder auf Gerade oder Ungerade setzen, damit ich zwischen einem hohen Gewinn und einer besseren Gewinnchance wählen kann.
 
 **Akzeptanzkriterien**
 
-- Erlaubt sind die Zahlen 0 bis 36 sowie `rot`, `schwarz`, `gerade` und `ungerade` wählen.
-- Bei `37`, `45`, `-1` oder `abc` erscheint `Ungültige Zahl` und ich muss die Zahl nochmals eingeben.
+- Ich wähle die Wette in einem Menü: `1 Zahl`, `2 Rot`, `3 Schwarz`, `4 Gerade`, `5 Ungerade`.
+- Bei `6` oder `abc` erscheint `Ungültige Eingabe, bitte 1-5 eingeben.` und ich muss nochmals wählen.
+- Bei `1 Zahl` gebe ich eine Zahl von 0 bis 36 ein. Bei `abc` erscheint `Bitte eine Zahl eingeben.`, bei `37` oder `-1` erscheint `Die Zahl muss zwischen 0 und 36 liegen.` und ich muss die Zahl nochmals eingeben.
 - Fällt meine Zahl, bekomme ich das 35-Fache meines Einsatzes plus meinen Einsatz zurück.
 - Gegeben ich setze CHF 10 auf die Zahl 17, wenn die 17 fällt, dann bekomme ich CHF 360 zurück.
-- Wenn ich gewinne, bekomme ich den doppelten Einsatz zurück (CHF 10 Einsatz ergibt CHF 20).
+- Gewinnt eine Wette auf Rot, Schwarz, Gerade oder Ungerade, bekomme ich den doppelten Einsatz zurück (CHF 10 Einsatz ergibt CHF 20).
 - Gegeben ich setze auf Rot, Schwarz, Gerade oder Ungerade, wenn die 0 fällt, dann verliere ich den Einsatz.
 
 ### US08: Letzte Gewinnzahlen anzeigen
@@ -133,12 +136,12 @@ Als Spieler möchte ich vor dem Setzen die letzten fünf Gewinnzahlen sehen, dam
 
 **Akzeptanzkriterien**
 
-- Im Roulette-Bildschirm steht vor der ersten Wette Letzte Zahlen: mit bis zu fünf Zahlen, die neueste zuerst.
+- Im Roulette-Bildschirm steht vor der ersten Wette `Letzte Zahlen:` mit bis zu fünf Zahlen, die neueste zuerst.
 - Jede Zahl wird in ihrer Roulette-Farbe angezeigt (rot, schwarz oder grün).
-- Die Zahlen werden als Liste in der Datei letzte_zahlen.json gespeichert, z. B. [34, 10, 26, 25, 14].
-- Gegeben die Datei enthält [34, 10, 26, 25, 14], wenn die 7 fällt, dann enthält sie danach [7, 34, 10, 26, 25].
+- Die Zahlen werden als Liste in der Datei `letzte_zahlen.json` gespeichert, z. B. `[34, 10, 26, 25, 14]`.
+- Gegeben die Datei enthält `[34, 10, 26, 25, 14]`, wenn die 7 fällt, dann enthält sie danach `[7, 34, 10, 26, 25]`.
 - Die Liste gilt für alle Spieler gemeinsam. Abgebrochene Runden ändern sie nicht.
-- Gegeben letzte_zahlen.json existiert nicht, wenn ich Roulette öffne, dann erscheint Error: 'letzte_zahlen.json' nicht gefunden, das Programm stürzt nicht ab und die Datei   wird bei der nächsten Drehung neu erstellt.
+- Gegeben `letzte_zahlen.json` existiert nicht, wenn ich Roulette öffne, dann werden keine Zahlen angezeigt, das Programm stürzt nicht ab und die Datei wird bei der nächsten Drehung neu erstellt.
 
 ### US09: Roulette drehen und Ergebnis sehen
 
@@ -164,7 +167,7 @@ Als Spieler möchte ich meine Statistik sehen, damit ich weiss, wie oft ich gewo
 
 **Akzeptanzkriterien**
 
-- Angezeigt werden die Namen, Guthaben, Anzahl Spiele, Gewinne und Verluste.
+- Angezeigt werden mein Name, mein Guthaben, die Anzahl Spiele, Gewinne und Verluste.
 - Eine Drehung zählt als ein Spiel, auch wenn ich mehrere Wetten gesetzt habe. Abgebrochene Runden zählen nicht.
 - Ein Spiel zählt als Gewinn, wenn ich mehr zurückbekomme, als ich gesetzt habe. Sonst ist es ein Verlust.
 - Gegeben ich setze CHF 10 auf Rot und CHF 10 auf Schwarz, wenn eine rote Zahl fällt, dann bekomme ich CHF 20 zurück und das Spiel zählt als Verlust.
@@ -176,7 +179,8 @@ Als Spieler möchte ich eine «Game Over»-Meldung bekommen, wenn mein Guthaben 
 
 **Akzeptanzkriterien**
 
-- Gegeben mein Guthaben ist kleiner als CHF 5 (Mindesteinsatz), dann erscheint die Meldung `Game Over - dein Guthaben reicht nicht mehr zum Spielen.`.
+- Gegeben mein Guthaben ist nach einer Drehung kleiner als CHF 5 (Mindesteinsatz), dann erscheint die Meldung `Game Over - dein Guthaben reicht nicht mehr zum Spielen.`
+- Gegeben mein Guthaben ist kleiner als CHF 5, wenn ich im Hauptmenü Roulette wähle, dann erscheint `Game Over - Guthaben ist zu klein.` und ich komme nach Enter zurück ins Hauptmenü.
 - Mit genau CHF 5 kann ich noch spielen.
 - Statistik anzeigen und Ausloggen funktionieren weiterhin.
 - Ich bekomme kein neues Startguthaben.
@@ -189,7 +193,8 @@ Als Spieler möchte ich, dass meine Daten in einer Datei gespeichert werden, dam
 
 - Alle Spieler stehen in `spieler.txt` eine Zeile pro Spieler im Format `Benutzername;Passwort;Guthaben;Spiele;Gewinne;Verluste`, z. B. `Ruben;geheim1;100;0;0;0`.
 - Nach der Registrierung und nach jeder Drehung wird die Datei gespeichert.
-- Gegeben `spieler.txt` existiert nicht, wenn das Programm startet, dann wird sie neu erstellt und das Programm stürzt nicht ab.
+- Gegeben `spieler.txt` existiert nicht, wenn das Programm startet, dann stürzt es nicht ab. Die Datei wird bei der ersten Registrierung neu erstellt.
+- Kommt ein Benutzername mehrmals vor (z. B. `Ruben` und `ruben`), zählt die erste Zeile.
 - Gegeben `spieler.txt` enthält die Zeile `Gian;pw1234;abc;0;0;0`, wenn die Datei geladen wird, dann wird diese Zeile übersprungen und alle anderen Spieler werden trotzdem geladen.
 
 ### US13: Farbige und übersichtliche Darstellung
@@ -199,17 +204,19 @@ Als Spieler möchte ich eine farbige und übersichtliche Anzeige, damit ich Meld
 **Akzeptanzkriterien**
 
 - Vor jedem Menü und vor jedem Ergebnis wird der Bildschirm geleert.
-- Jeder Bildschirm beginnt mit einem gelben, fetten Titel zwischen zwei Linien, z. B. HAUPTMENÜ.
-- Fehlermeldungen sind rot (z. B. Passwort zu kurz), Erfolgsmeldungen grün (z. B. Benutzer erstellt.).
+- Jeder Bildschirm beginnt mit einem gelben, fetten Titel zwischen zwei Linien, z. B. `HAUPTMENÜ`.
+- Fehlermeldungen sind rot (z. B. `Passwort zu kurz`), Erfolgsmeldungen grün (z. B. `Benutzer erstellt.`).
 - Das Guthaben ist ab CHF 100 grün und darunter rot (CHF 100 grün, CHF 95 rot).
 - Roulette-Zahlen erscheinen wie auf dem Tisch: weisse Schrift auf rotem, schwarzem oder grünem Feld. Beim Ergebnis sind gewonnene Wetten grün und verlorene rot.
-- Nach der Statistik und nach Game Over erscheint Drücke Enter, um weiterzufahren und das Programm wartet, bis ich Enter drücke.
+- Die Farben funktionieren auch im Windows-Terminal.
+- Nach der Registrierung, nach der Statistik und nach Game Over erscheint `Drücke Enter, um weiterzufahren` und das Programm wartet, bis ich Enter drücke.
 
 ### Use Cases
 
 - Registrieren und Einloggen
 - Wetten setzen (Zahl, Farbe, Gerade/Ungerade)
 - Roulette drehen und Ergebnis anzeigen
+- Letzte Gewinnzahlen anzeigen (`letzte_zahlen.json`)
 - Statistik anzeigen
 - Spielerdaten speichern und laden (`spieler.txt`)
 
@@ -230,6 +237,8 @@ Das Programm läuft komplett in der Konsole. Die Benutzer können:
 - sich registrieren, einloggen und ausloggen
 - mehrere Wetten pro Runde setzen
 - das Roulette drehen und das Ergebnis mit Farbe sehen
+- die letzten fünf Gewinnzahlen sehen
+- nach jeder Runde weiterspielen (j/n)
 - ihre Statistik anzeigen
 - das Programm über das Startmenü beenden
 
@@ -237,39 +246,65 @@ Das Programm läuft komplett in der Konsole. Die Benutzer können:
 
 Alle Eingaben werden geprüft, damit das Programm nicht abstürzt und keine falschen Werte gespeichert werden.
 
-**Menüauswahl** (`main.py`): Nur die angezeigten Nummern sind erlaubt.
+**Menüauswahl** (`menu.py`): Nur Zahlen werden angenommen. Text wie `abc` fängt `try/except` ab, andere Zahlen landen im `else` mit derselben Meldung.
 
 ```python
-if auswahl not in ["1", "2", "3"]:
-    print("Ungültige Eingabe")
+try:
+    auswahl = int(input("Auswahl (1, 2, 3): "))
+except ValueError:
+    meldung = anzeige.farbig("Ungültige Eingabe, bitte 1, 2 oder 3 eingeben.", anzeige.ROT)
     continue
+```
+
+**Benutzername** (`konto.py`): Mindestens 2 Zeichen und nicht doppelt.
+
+```python
+elif len(benutzername) < 2:
+    anzeige.fehler("Benutzername zu kurz")
+elif benutzername.lower() in spieler:
+    anzeige.fehler("Benutzername bereits vorhanden")
 ```
 
 **Passwortlänge** (`konto.py`): Das Passwort muss mindestens 6 Zeichen haben.
 
 ```python
-if len(passwort) < 6:
-    print("Passwort zu kurz")
+elif len(passwort) < 6:
+    anzeige.fehler("Passwort zu kurz")
+```
+
+**Wettauswahl** (`roulette.py`): Nur die Auswahl 1 bis 5 ist erlaubt.
+
+```python
+try:
+    auswahl = int(input("Auswahl (1-5)"))
+except ValueError:
+    anzeige.fehler("Ungültige Eingabe, bitte 1-5 eingeben.")
     continue
 ```
 
-**Einsatz** (`roulette.py`): Ganze Zahl, mindestens CHF 5, nicht mehr als das verfügbare Guthaben.
+**Einsatz** (`roulette.py`): Ganze Zahl, mindestens CHF 5, höchstens das Restguthaben.
 
 ```python
-if not einsatz.isdigit() or int(einsatz) < 5:
-    print("Ungültiger Einsatz")
-    continue
-if gesetzt + int(einsatz) > guthaben:
-    print("Nicht genug Guthaben")
-    continue
+def ist_gueltiger_einsatz(eingabe, restguthaben):
+    try:
+        einsatz = int(eingabe)
+    except ValueError:
+        return False
+    else:
+        return MINDESTEINSATZ <= einsatz <= restguthaben
 ```
 
 **Zahl** (`roulette.py`): Nur Zahlen von 0 bis 36.
 
 ```python
-if not zahl.isdigit() or int(zahl) > 36:
-    print("Ungültige Zahl")
+try:
+    zahl = int(input("Auf welche Zahl setzt du? (0-36)"))
+except ValueError:
+    anzeige.fehler("Bitte eine Zahl eingeben.")
     continue
+if 0 <= zahl <= 36:
+    return zahl
+anzeige.fehler("Die Zahl muss zwischen 0 und 36 liegen.")
 ```
 
 **Datei** (`daten.py`): Fehlerhafte Zeilen in `spieler.txt` werden übersprungen.
@@ -278,15 +313,17 @@ if not zahl.isdigit() or int(zahl) > 36:
 try:
     guthaben = int(teile[2])
 except ValueError:
-    continue
+    return None
 ```
 
 ### 3. Dateiverarbeitung
 
-Das Programm liest und schreibt die Datei `spieler.txt`.
+Das Programm liest und schreibt zwei Dateien im Ordner `hilfsdateien/` (beides in `daten.py`).
 
-- **Lesen:** beim Programmstart werden alle Spieler geladen. Existiert die Datei nicht, wird sie neu erstellt.
-- **Schreiben:** nach jeder Registrierung und nach jeder Runde wird die Datei gespeichert.
+**`spieler.txt`** (Spielerdaten)
+
+- **Lesen:** beim Registrieren, beim Login, im Hauptmenü und vor jeder Runde werden alle Spieler geladen. Fehlt die Datei, fängt `try/except FileNotFoundError` das ab und es gibt einfach noch keine Spieler.
+- **Schreiben:** nach jeder Registrierung und nach jeder Drehung wird die Datei gespeichert. Bei der ersten Registrierung wird sie neu erstellt.
 
 Beispiel `spieler.txt`:
 
@@ -294,6 +331,17 @@ Beispiel `spieler.txt`:
 Ruben;geheim1;100;0;0;0
 Jonas;passwort;40;12;3;9
 Noah;roulette99;1340;5;2;3
+```
+
+**`letzte_zahlen.json`** (letzte Gewinnzahlen)
+
+- **Lesen:** vor jeder Runde mit `json.load`. Fehlt die Datei, bleibt die Liste leer.
+- **Schreiben:** nach jeder Drehung mit `json.dump`. Die Datei enthält höchstens 5 Zahlen, die neueste zuerst.
+
+Beispiel `letzte_zahlen.json`:
+
+```
+[14, 12, 12, 9, 28]
 ```
 
 ---
@@ -309,35 +357,41 @@ Noah;roulette99;1340;5;2;3
 ### 📂 Repository-Struktur
 
 ```
-Onlinecasino/
-├── main.py              # Startet das Programm
-├── README.md            # Projektbeschreibung
+Programmierprojekt-Onlinecasino/
+├── main.py                  # Startet das Programm
+├── README.md                # Projektbeschreibung
 └── hilfsdateien/
-    ├── menu.py          # Startmenü und Hauptmenü
-    ├── konto.py         # Registrieren, Login und Statistik
-    ├── roulette.py      # Wette und Einsatz einlesen, Runde spielen, Game Over
-    ├── auswertung.py    # Drehen, Farbe bestimmen, Gewinne berechnen
-    ├── anzeige.py       # Farben, Titel, Linien und Kugel-Animation
-    ├── daten.py         # spieler.txt lesen und speichern
-    └── spieler.txt      # Spielerdaten (wird automatisch erstellt)
+    ├── menu.py              # Startmenü und Hauptmenü
+    ├── konto.py             # Registrieren, Login und Statistik
+    ├── roulette.py          # Wette und Einsatz einlesen, Runde spielen, Game Over
+    ├── auswertung.py        # Drehen, Farbe bestimmen, Gewinne berechnen
+    ├── anzeige.py           # Farben, Titel, Linien und Kugel-Animation
+    ├── konstanten.py        # Wettnamen (rot, schwarz, grün, gerade, ungerade)
+    ├── daten.py             # spieler.txt und letzte_zahlen.json lesen und speichern
+    ├── spieler.txt          # Spielerdaten (wird bei der ersten Registrierung erstellt)
+    └── letzte_zahlen.json   # letzte fünf Gewinnzahlen (wird bei der ersten Drehung erstellt)
 ```
 
 ### Programm starten
 
 1. Repository in GitHub Codespaces öffnen
-2. Terminal öffnen
+2. Terminal öffnen und in den Projektordner `Programmierprojekt-Onlinecasino/` wechseln (die Pfade `hilfsdateien/...` gelten von dort aus)
 3. Ausführen:
 
 ```
 python3 main.py
 ```
 
+Unter Windows heisst der Befehl `python main.py`.
+
 ### Verwendete Bibliotheken
 
-- **random:** zum Ziehen der Roulette-Zahl zwischen 0 und 36 (`random.randint(0, 36)`).
-- **os:** zum Prüfen, ob `spieler.txt` schon existiert.
+- **random:** zum Ziehen der Roulette-Zahl zwischen 0 und 36 (`random.randint(0, 36)`) und für die zufälligen Zahlen in der Kugel-Animation.
+- **os:** zum Leeren des Bildschirms (`cls` unter Windows, `clear` auf Mac/Linux) und um unter Windows die Farben im Terminal einzuschalten.
+- **time:** für die kurzen Pausen in der Kugel-Animation (`time.sleep`).
+- **json:** zum Lesen und Speichern der letzten Gewinnzahlen in `letzte_zahlen.json`.
 
-Beide Bibliotheken gehören zur Python-Standardbibliothek, es muss also nichts installiert werden.
+Alle vier Bibliotheken gehören zur Python-Standardbibliothek, es muss also nichts installiert werden.
 
 ---
 
@@ -345,10 +399,11 @@ Beide Bibliotheken gehören zur Python-Standardbibliothek, es muss also nichts i
 
 | Name | Beitrag |
 |---|---|
-| Jonas Ruf | `main.py` (Start- und Hauptmenü, Programmablauf) und `daten.py` (Spielerdaten lesen und speichern) |
-| Ruben Macartney | `konto.py` (Registrieren und Login) |
-| Gian von Dach | `roulette.py` (Wetten, Einsatzprüfung, Drehen, Gewinnberechnung) |
-| Noah Schenker | `auswertung.py` (Statistik und Game Over) |
+| Jonas Ruf | `main.py` (Programmstart), `menu.py` (Start- und Hauptmenü) und `daten.py` (`spieler.txt` und `letzte_zahlen.json` lesen und speichern) |
+| Ruben Macartney | `konto.py` (Registrieren, Login und Statistik) |
+| Gian von Dach | `roulette.py` (Wetten, Einsatzprüfung, Runde spielen, Game Over) |
+| Noah Schenker | `auswertung.py` (Drehen, Farbe bestimmen, Gewinne berechnen) |
+| NAME EINTRAGEN | `anzeige.py` (Farben, Titel, Kugel-Animation) und `konstanten.py` (Wettnamen) |
 
 ---
 
