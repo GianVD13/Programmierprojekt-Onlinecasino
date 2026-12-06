@@ -399,11 +399,11 @@ Alle vier Bibliotheken gehören zur Python-Standardbibliothek, es muss also nich
 
 | Name | Beitrag |
 |---|---|
-| Jonas Ruf | `main.py` (Programmstart), `menu.py` (Start- und Hauptmenü) und `daten.py` (`spieler.txt` und `letzte_zahlen.json` lesen und speichern) |
-| Ruben Macartney | `konto.py` (Registrieren, Login und Statistik) |
+| Jonas Ruf | `main.py` (Programmstart), `menu.py` (Start- und Hauptmenü), `daten.py` für Text File und `anzeige.py` (Farben, Titel, Kugel-Animation) |
+| Ruben Macartney | `konto.py` (Registrieren, Login und Statistik), `daten.py` mit json File und `konstanten.py` (Wettnamen)  |
 | Gian von Dach | `roulette.py` (Wetten, Einsatzprüfung, Runde spielen, Game Over) |
 | Noah Schenker | `auswertung.py` (Drehen, Farbe bestimmen, Gewinne berechnen) |
-| NAME EINTRAGEN | `anzeige.py` (Farben, Titel, Kugel-Animation) und `konstanten.py` (Wettnamen) |
+
 
 ---
 

@@ -120,7 +120,7 @@ def letzte_zahlen_laden():
     try:
         with open(ZAHLEN_DATEI, "r", encoding="utf-8") as datei:
             return json.load(datei) # macht aus [17, 5, 32] eine Python-Liste
-    except FileNotFoundError: #Noch keine Runde gespielt. 
+    except (FileNotFoundError, json.JSONDecodeError): #Datei fehlt oder ist leer. 
         return [] #leer Liste zurück
 
 

@@ -13,7 +13,7 @@ def startmenü():
     """Zeigt das Startmenü vor dem Login
     Das Menü kommt immer wieder, bis der Spieler 3 (Beenden) wählt.
     - 1: Registrieren (konto.registrieren())
-    - 2: Login (konto.login()). Klappt der Login, öffnet sich das Hauptmenü für diesen Spieler.
+    - 2: Login (konto.login()). Klappt der Log in, öffnet sich das Hauptmenü für diesen Spieler.
     - 3: Programm beenden
     Parameter: -
     Rückgabe: -"""
