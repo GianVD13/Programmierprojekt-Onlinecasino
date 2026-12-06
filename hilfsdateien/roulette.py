@@ -19,8 +19,11 @@ MINDESTEINSATZ = 5
 # Wette einlesen
 # --------------------------------------------------
 
-#menu für Zahl einlesen und Farben Einlesen für einfachere Eingabe tiefere Fehlerquote
 def zahl_einlesen():
+    """"Fragt den Spieler, auf welche Zahl er setzt. Fragt so lange nach, bis eine Zahl zwischen 0 und 36 eingegeben wird
+    Parameter: .
+    Rückgabe: int (gewählte Zahl 0-26)"""
+
     while True:
         try:
             zahl = int(input("Auf welche Zahl setzt du? (0-36)"))
@@ -31,8 +34,12 @@ def zahl_einlesen():
             return zahl
         anzeige.fehler("Die Zahl muss zwischen 0 und 36 liegen.")
 
-# Einlesen im Loop: schaut, ob die Wette richtig eingegeben wird.
 def wette_einlesen():
+    """"Zeigt das Wettmenü und liest ein, worauf ein Spieler setzt.
+    Fragt so lange nach, bis die Auswhahl 1-5 eingegeben wird
+    Parameter: -
+    Rückgabe: int (Zahl 0-36) oder
+    str: (rot, schwarz, gerade oder ungerade aus konstante.py) """
     print()
     print("Worauf setzt du?")
     print("1 Zahl")
@@ -66,7 +73,14 @@ def wette_einlesen():
 # Einsatz einlesen
 # --------------------------------------------------
 
-def ist_gueltiger_einsatz(eingabe, restguthaben):  # prüft, ob der Einsatz im erlaubten Bereich ist
+def ist_gueltiger_einsatz(eingabe, restguthaben):  
+    """Prüft ob eingegebener Einsatz erlaubt ist
+    Erlaubt ist Mindesteinsatz bis Restguthaben
+    Parameter:
+        eingabe (str): Text welcher Spieler gewählt hat
+        restguthaben (int): So viel Geld hat er noch
+    Rückgabe:
+        bool: True, wenn gültig, sonst False """
     try:
         einsatz = int(eingabe)
     except ValueError:
@@ -76,6 +90,11 @@ def ist_gueltiger_einsatz(eingabe, restguthaben):  # prüft, ob der Einsatz im e
 
 
 def einsatz_einlesen(restguthaben):
+    """Fragt den Einsatz hab, bis gültiger Betrag eingegeben
+    Parameter:
+        restguthaben (int): so viel Geld hat der Spieler noch
+    Rückgabe:
+        int: Einsatz """
     text = f"Einsatz (CHF {MINDESTEINSATZ} bis {restguthaben}): "
     eingabe = input(text)
 
@@ -91,6 +110,11 @@ def einsatz_einlesen(restguthaben):
 # --------------------------------------------------
 
 def wetten_anzeigen(wetten, restguthaben):
+    """Zeigt alle Wetten dieser Runde und das Restguthaben an
+    Parameter:
+        wetten (list): Liste mit allen Wetten. Jede Wette ist eine Dictionary Bsp: {"auf": "rot", "gerade", "einsatz": 10}
+        restguthaben (int): Guthaben für nächste Wette
+    Rückgabe: Ausgabe Terminal """
     anzeige.linie()
     print("Deine Wetten:")
 
@@ -105,6 +129,9 @@ def wetten_anzeigen(wetten, restguthaben):
 # --------------------------------------------------
 
 def letzte_zahlen_anzeigen():
+    """Zeigt die letzten Gewinnzahlen farbig an. Zahlen aus JSON-File
+    Parameter: -
+    Rückgabe: Ausgabe Terminal """
     zahlen = daten.letzte_zahlen_laden()
     text = "Letzte Zahlen: "
     for zahl in zahlen:
@@ -116,6 +143,12 @@ def letzte_zahlen_anzeigen():
 # --------------------------------------------------
 
 def runde(name):
+    """Roulette Runde
+    Mehrer Wetten setzen, danach drehen oder abbrechen. Nach drehen Resultet auswerten und Guthaben speichern.
+    Parameter:
+    name (str): Benutzername des Spielers
+    Rückgabe:
+    int: Guthaben nächste Runde """
     spieler = daten.laden()
     eintrag = spieler[name]
     guthaben = eintrag["guthaben"]
