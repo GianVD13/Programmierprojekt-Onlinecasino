@@ -11,7 +11,7 @@ import json
 # Eine Zeile umwandeln
 # --------------------------------------------------
 
-def zeile_verarbeiten(zeile):  # macht aus einer Textzeile ein Spieler-Dictionary
+def zeile_verarbeiten(zeile):  
     """Macht aus einer Zeile der Spielerdaten ein Spieler Dictionary
     Zeile muss so aussehen: "Ruben;geheim1;100;0;0;0"
     (Name;Passwort;Guthaben;Spiele;Gewinne;Verluste)
@@ -52,7 +52,7 @@ def zeile_verarbeiten(zeile):  # macht aus einer Textzeile ein Spieler-Dictionar
     return eintrag  # fertigen Spieler zurückgeben
 
 
-def zeile_erstellen(eintrag):  # macht aus einem Spieler-Dictionary eine Textzeile
+def zeile_erstellen(eintrag):  
     """Macht aus einem Spieler Dict eine Zeile für die txt-file
     Gegenteil von zeile_verarbeiten()
     Parameter:
@@ -68,7 +68,7 @@ def zeile_erstellen(eintrag):  # macht aus einem Spieler-Dictionary eine Textzei
 # Laden und Speichern txt
 # --------------------------------------------------
 
-def laden():  # liest alle Spieler aus der Datei
+def laden():  
     """Liste alle Spieler aus spieler.txt
     Fehlerhafte Zeilen werden übersprungen. Kommt ein Name doppelt vor, zählt nur die erste Zeile. Gibt es die Datei noch nicht, kommt ein leeres Dictionary zurück.
     Parameter: - 
@@ -94,7 +94,7 @@ def laden():  # liest alle Spieler aus der Datei
     return spieler  # alle gültigen Spieler zurückgeben (oder leeres Dictionary)
 
 
-def speichern(spieler):  # schreibt alle Spieler in die Datei
+def speichern(spieler):  
     """Schreibt alle Spieler in spieler.txt
     Ganze Datei wird überschrieben. Klappt nicht, dann Fehlermeldung
     Parameter:
@@ -130,7 +130,7 @@ def zahl_speichern(zahl):
         zahl (int): die gefallene Gewinnerzahl 0 - 36
     Rückgabe: - """
     try:
-        zahlen = letzte_zahlen_laden() # alte Liste holen
+        zahlen = letzte_zahlen_laden()
         zahlen.insert(0, zahl) # neue Zahl zur Liste hinzufügen, an erster Stelle
         zahlen = zahlen[:5] # Liste auf 5 begrenzen
         with open(ZAHLEN_DATEI, "w", encoding="utf-8") as datei:

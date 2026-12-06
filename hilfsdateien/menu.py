@@ -10,8 +10,14 @@ from hilfsdateien import anzeige    # für Farben, Titel und Bildschirm leeren
 # --------------------------------------------------
 
 def startmenü():
+    """Zeigt das Startmenü vor dem Login
+    Das Menü kommt immer wieder, bis der Spieler 3 (Beenden) wählt.
+    - 1: Registrieren (konto.registrieren())
+    - 2: Login (konto.login()). Klappt der Login, öffnet sich das Hauptmenü für diesen Spieler.
+    - 3: Programm beenden
+    Parameter: -
+    Rückgabe: -"""
     meldung = "" # Text, der unter dem Menü angezeigt wird (z.B. ein Fehler)
-    
     # while-Schleife: das Menü kommt immer wieder, bis man beendet
     while True:
         anzeige.bildschirm_leeren()
@@ -56,6 +62,14 @@ def startmenü():
 # --------------------------------------------------
 
 def hauptmenü(name):
+    """Zeigt das Hauptmenü des eingeloggten Spielers an.
+    Oben stehen Name und Guthaben. Das Menü kommt immer wieder,bis der Spieler 3 (Ausloggen) wählt.
+    - 1: Roulette spielen (roulette.runde()). Nach jeder Runde kommt die Frage "Weiterspielen?". Bei Game Over geht es zurück ins Hauptmenü.
+    - 2: Statistik anzeigen (konto.statistik())
+    - 3: Ausloggen, zurück ins Startmenü
+    Parameter:
+        name (str): Benutzername von login
+    Rückgabe: -"""
     meldung = "" # Text, der unter dem Menü angezeigt wird
     
     # while-Schleife: das Menü kommt immer wieder, bis man sich ausloggt

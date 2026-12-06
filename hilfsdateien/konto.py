@@ -12,6 +12,10 @@ from hilfsdateien import daten
 # --------------------------------------------------
 
 def registrieren():
+    """Erstellt einen neuen Spieler.
+    Fragt Benutzername und Passwort hab, beide müssen gültig sein. Mit Eingabe 1 wird abgebrochen. Spieler startet mit 100 CHF und wird in spieler.txt geschrieben. 
+    Parameter: -
+    Rückgabe: - """
     anzeige.titel("REGISTRIEREN")
 
     # Benutzername eingeben
@@ -74,6 +78,12 @@ def registrieren():
 # --------------------------------------------------
 
 def login():
+    """Meldet einen Spieler an
+    Fragt den Benutzername ab, muss existieren. Danach Passwort muss übereinstimmen. Mit 1 Abbruch
+    Paramter: -
+    Rückgabe:
+        str: Benutzernamen in kleinbuchstaben
+        None: wenn abgebrochen"""
     anzeige.titel("LOGIN")
 
     spieler = daten.laden()
@@ -118,6 +128,11 @@ def login():
 # --------------------------------------------------
 
 def statistik(name):
+    """Zeigt die Statistik des eingeloggten Spielers an.
+    Zeigt Name, Guthaben, Anzahl Spiele, Gewinne und Verluste.
+    Parameter:
+        name (str): Benutzername in Kleinbuchstaben
+    Rückgabe: -"""
     spieler = daten.laden()
     anzeige.titel("STATISTIK")
     eintrag = spieler[name]  # nur die Daten des eingeloggten Spielers

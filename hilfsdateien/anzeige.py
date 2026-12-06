@@ -27,7 +27,7 @@ def terminal_vorbereiten():
     Rückgabe: - """
     os.system("")  
 
-def bildschirm_leeren(): # löscht alles, was im Terminal steht
+def bildschirm_leeren(): 
     """Löscht alles was im Terminal steht. Funktionert mit jedem OS
     Parameter: -
     Rückgabe: - """
@@ -36,7 +36,7 @@ def bildschirm_leeren(): # löscht alles, was im Terminal steht
     else:  # Mac und Linux
         os.system("clear")
 
-def farbig(text, farbe):  # gibt den Text in der gewünschten Farbe zurück
+def farbig(text, farbe):  
     """Farbige Text Ausgaben Terminal
     Parameter:
         text (str): Text der farbig sein soll
@@ -46,7 +46,7 @@ def farbig(text, farbe):  # gibt den Text in der gewünschten Farbe zurück
     return f"{farbe}{text}{RESET}"
 
 # Bausteine für die Menüs
-def titel(text):  # einheitliche Kopfzeile, z.B. titel("HAUPTMENÜ")
+def titel(text): 
     """Zeigt Kopfzeile mit Linien oben und unten an. Text steht in der Mitte, fett und gelb
     Parameter: 
         text (str): Titel Bsp. "Hauptmenü"
@@ -63,7 +63,7 @@ def linie():
     print("-" * BREITE)
 
 
-def fehler(text):  # Fehlermeldung in Rot
+def fehler(text): 
     """Zeigt eine Fehlermeldung in Rot an.
     Parameter:
         text (str): die Fehlermeldung
@@ -71,7 +71,7 @@ def fehler(text):  # Fehlermeldung in Rot
     print(farbig(text, ROT))
 
 
-def erfolg(text):  # Erfolgsmeldung in Grün
+def erfolg(text):  
     """Zeigt Erfolgsmeldung Grün an
     Parameter:
         text (str): die Erfolgsmeldung
@@ -87,7 +87,7 @@ def weiter():
     input("Drücke Enter, um weiterzufahren ")
 
 
-def guthaben_farbig(betrag):  # grün ab 100 CHF, sonst rot
+def guthaben_farbig(betrag):  
     """Macht aus einem Betrag einen farbigen Text. 
     Ab 100 CHF ist der Text grün sonst rot.
     Parameter:
@@ -102,7 +102,7 @@ def guthaben_farbig(betrag):  # grün ab 100 CHF, sonst rot
 
 # Roulette-Darstellung
 
-def zahl_feld(zahl, farbname):  # Zahl wie auf dem Roulette-Tisch, z.B. eine rote 14
+def zahl_feld(zahl, farbname):  
     """Macht aus einer Roulette-Zahl ein farbiges Feld
     Parameter:
         zahl (int): Roulette Zahl
@@ -118,7 +118,7 @@ def zahl_feld(zahl, farbname):  # Zahl wie auf dem Roulette-Tisch, z.B. eine rot
     return farbig(f" {zahl} ", feld)
 
 
-def kugel_rollt():  # kurze Animation, bevor das Ergebnis kommt
+def kugel_rollt():
     """Zeigt eine kurze Animation der rollenden Kugel. Es werden 15 zufällige Zahlen anzeigt. Immer langsamer, danach die Zahl weg.
     Parameter: -
     Rückkabe: -"""
